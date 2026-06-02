@@ -1,0 +1,116 @@
+/* ── Base wrapper (always) ─────────────────────────────── */
+.layout-item {
+    box-sizing: border-box;
+    transition: outline 0.15s ease;
+}
+
+/* ── Edit mode ─────────────────────────────────────────── */
+.layout-item--editing {
+    outline: 2px dashed rgba(255, 255, 255, 0.35);
+    outline-offset: 4px;
+    border-radius: var(--border-radius-lg);
+}
+
+/* Floating drag handle above the element */
+.layout-item__handle {
+    position: absolute;
+    top: -38px;
+    left: 0;
+    right: 0;
+    height: 32px;
+    background: rgba(18, 18, 22, 0.93);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    cursor: grab;
+    user-select: none;
+    z-index: 300;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.layout-item__handle:active { cursor: grabbing; }
+
+.layout-item__grip  { color: rgba(255, 255, 255, 0.45); flex-shrink: 0; }
+
+.layout-item__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    flex: 1;
+}
+
+.layout-item__hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.38);
+    font-family: monospace;
+    letter-spacing: 0.2px;
+}
+
+.layout-item__reset-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    transition: color 0.15s, background 0.15s;
+    flex-shrink: 0;
+}
+
+.layout-item__reset-btn:hover {
+    color: var(--flavour-3);
+    background: rgba(234, 105, 98, 0.15);
+}
+
+/* Side resize handles */
+.layout-item__resize {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    cursor: ew-resize;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.15s;
+    user-select: none;
+}
+
+.layout-item__resize:hover { color: var(--flavour-1); }
+
+.layout-item__resize--left  { left:  -24px; }
+.layout-item__resize--right { right: -24px; }
+
+/* Scale corner handle */
+.layout-item__scale-handle {
+    position: absolute;
+    bottom: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    cursor: ew-resize;
+    z-index: 200;
+    background: var(--flavour-1);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    opacity: 0.75;
+    transition: opacity 0.15s;
+    border-radius: 0 0 4px 0;
+}
+
+.layout-item__scale-handle:hover { opacity: 1; }
+
+/* Disable pointer events on real content during editing */
+.layout-item__content {
+    pointer-events: none;
+    user-select: none;
+}

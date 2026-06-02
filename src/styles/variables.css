@@ -1,0 +1,48 @@
+:root {
+    /* Основные цвета с прозрачностью */
+    --bg-primary: rgba(20, 20, 25, 0.85);
+    --bg-secondary: rgba(30, 30, 35, 0.75);
+    --surface-primary: rgba(255, 255, 255, 0.08);
+    --surface-secondary: rgba(255, 255, 255, 0.03);
+
+    /* Текст */
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --text-muted: #707070;
+
+    /* Границы */
+    --border-light: rgba(255, 255, 255, 0.05);
+    --border-medium: rgba(255, 255, 255, 0.1);
+
+    /* Тени для Neumorphism */
+    --neu-shadow-dark: rgba(0, 0, 0, 0.2);
+    --neu-shadow-light: rgba(255, 255, 255, 0.05);
+
+    /* Цветовые акценты (flavour) */
+    --flavour-1: #7daea3;  /* Бирюзовый */
+    --flavour-2: #e78a4e;  /* Оранжевый */
+    --flavour-3: #ea6962;  /* Красный */
+    --flavour-4: #d3869b;  /* Розовый */
+    --flavour-5: #a9b665;  /* Зеленый */
+    --flavour-6: #89b482;  /* Салатовый */
+
+    /* Glass effect CSS vars — recomputed by applyGlassVars() in App.jsx.
+       Defaults here match glassEffect=0 (frosted) so the page looks right
+       on first paint before JS runs. */
+    --gl-blur: 20px;   /* recomputed by glassVars.js: 20px (frosted) → 2px (liquid) */
+    --gl-saturate: 180%;
+    --gl-brightness: 1;
+    --gl-bg: rgba(255, 255, 255, 0.08);
+    --gl-bg-sec: rgba(255, 255, 255, 0.03);
+    --gl-border: rgba(255, 255, 255, 0.05);
+    --gl-border-med: rgba(255, 255, 255, 0.10);
+    --gl-specular: 0;
+    --gl-inset: 0;
+
+    /* Размеры */
+    --sidebar-width: 140px;
+    --tab-height: 140px;
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --border-radius-sm: 12px;
+}

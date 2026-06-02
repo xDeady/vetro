@@ -1,0 +1,137 @@
+.search-container {
+    width: 100%;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-md);
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    box-shadow:
+        inset 2px 2px 5px var(--neu-shadow-dark),
+        inset -2px -2px 5px var(--neu-shadow-light);
+}
+
+.search-container--focused .search-form {
+    border-color: var(--gl-border-med);
+    box-shadow:
+        inset 3px 3px 8px var(--neu-shadow-dark),
+        inset -3px -3px 8px var(--neu-shadow-light),
+        0 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 16px;
+    padding: 8px 0;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.search-engine-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--flavour-1);
+    background: rgba(125, 174, 163, 0.1);
+    border: 1px solid rgba(125, 174, 163, 0.2);
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 4px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.search-clear {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.search-clear:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+/* Подсказки — позиционирование задаётся через portal (style prop) */
+.search-suggestions {
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    animation: slideDown 0.2s ease;
+}
+
+.search-suggestion {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s ease;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.search-suggestion:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.suggestion-command {
+    font-family: monospace;
+    color: var(--flavour-1);
+    font-weight: 600;
+    background: rgba(125, 174, 163, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.suggestion-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,101 @@
+/* ─── Liquid-glass specular highlight ──────────────────────────────────────
+   A ::before pseudo-element adds a top-left light streak to every glass
+   surface. Its opacity is driven by --gl-specular (0 at frosted → 0.35 at
+   liquid), so at glassEffect=0 it is invisible and adds zero visual noise.
+   overflow:hidden clips the gradient cleanly at the rounded corners.
+   ──────────────────────────────────────────────────────────────────────── */
+
+.glass-container,
+.status-bar,
+.search-form,
+.app__config-button,
+.tab-card__content {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Specular highlight for large panels (::before) */
+.glass-container::before,
+.status-bar::before,
+.search-form::before,
+.app__config-button::before,
+.tab-card__content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, var(--gl-specular))              0%,
+        rgba(255, 255, 255, calc(var(--gl-specular) * 0.3))  35%,
+        transparent                                           65%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Push all direct children above the specular layer */
+.glass-container > *,
+.status-bar > *,
+.search-form > *,
+.tab-card__content > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Specular highlight for small buttons (::after, since ::before may be used) */
+.status-bar__tab,
+.status-bar__fastlink,
+.tab-card__link {
+    position: relative;
+    overflow: hidden;
+}
+
+.status-bar__tab::after,
+.status-bar__fastlink::after,
+.tab-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, var(--gl-specular))              0%,
+        rgba(255, 255, 255, calc(var(--gl-specular) * 0.2))  30%,
+        transparent                                           60%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* link-card uses ::before for hover-glow, so specular goes to ::after */
+.link-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, var(--gl-specular))              0%,
+        rgba(255, 255, 255, calc(var(--gl-specular) * 0.2))  30%,
+        transparent                                           60%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ─── Refractive border gradient at liquid end ──────────────────────────── */
+/* At high glassEffect the border should look like polished glass edge:
+   bright at top/left, fading at bottom/right. We achieve this with an
+   outline-style gradient via box-shadow rather than overriding border so
+   that existing coloured borders (active tab glow etc.) are not broken. */
+.glass-container,
+.status-bar,
+.search-form,
+.tab-card__content {
+    box-shadow:
+        8px 8px 16px var(--neu-shadow-dark),
+       -8px -8px 16px var(--neu-shadow-light),
+        inset 0 1px 0 rgba(255, 255, 255, var(--gl-inset)),
+        inset 0 -1px 0 rgba(0, 0, 0, calc(var(--gl-inset) * 0.5));
+}

@@ -1,0 +1,140 @@
+/* ── Container ─────────────────────────────────────────────
+   Note: swipe animation is driven entirely by JS (useLayoutEffect
+   + reflow trick in TabCarousel.jsx) — no CSS keyframes for it.
+────────────────────────────────────────────────────────── */
+.tab-carousel {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+}
+
+.tab-carousel__slide {
+    position: absolute;
+    inset: 0;
+    padding: 0 10px;
+    box-sizing: border-box;
+    height: 100%;
+    will-change: transform, opacity;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   2. FADE  (crossfade, no direction)
+═══════════════════════════════════════════════════════════ */
+@keyframes fadeEnter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeExit  { from { opacity: 1; } to { opacity: 0; } }
+
+[data-anim="fade"] .enter-next,
+[data-anim="fade"] .enter-prev { animation: fadeEnter var(--anim-dur) ease both; }
+[data-anim="fade"] .exit-next,
+[data-anim="fade"] .exit-prev  { animation: fadeExit  var(--anim-dur) ease both; }
+
+/* ═══════════════════════════════════════════════════════════
+   3. ZOOM FADE  (iOS app open/close style)
+═══════════════════════════════════════════════════════════ */
+@keyframes zoomEnter { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: scale(1); } }
+@keyframes zoomExit  { from { opacity: 1; transform: scale(1);    } to { opacity: 0; transform: scale(0.91); } }
+
+[data-anim="zoom"] .enter-next,
+[data-anim="zoom"] .enter-prev { animation: zoomEnter var(--anim-dur) cubic-bezier(0.34, 1.15, 0.64, 1) both; }
+[data-anim="zoom"] .exit-next,
+[data-anim="zoom"] .exit-prev  { animation: zoomExit  var(--anim-dur) ease both; }
+
+/* ═══════════════════════════════════════════════════════════
+   4. CUBE 3D  (macOS Spaces / visionOS)
+═══════════════════════════════════════════════════════════ */
+@keyframes cubeEnterNext { from { transform: rotateY(72deg);  opacity: 0.3; } to { transform: rotateY(0); opacity: 1; } }
+@keyframes cubeExitNext  { from { transform: rotateY(0);      opacity: 1;   } to { transform: rotateY(-72deg); opacity: 0.3; } }
+@keyframes cubeEnterPrev { from { transform: rotateY(-72deg); opacity: 0.3; } to { transform: rotateY(0); opacity: 1; } }
+@keyframes cubeExitPrev  { from { transform: rotateY(0);      opacity: 1;   } to { transform: rotateY(72deg);  opacity: 0.3; } }
+
+[data-anim="cube"] { perspective: 1000px; }
+[data-anim="cube"] .enter-next { animation: cubeEnterNext var(--anim-dur) ease-in-out both; transform-origin: left center; }
+[data-anim="cube"] .exit-next  { animation: cubeExitNext  var(--anim-dur) ease-in-out both; transform-origin: left center; }
+[data-anim="cube"] .enter-prev { animation: cubeEnterPrev var(--anim-dur) ease-in-out both; transform-origin: right center; }
+[data-anim="cube"] .exit-prev  { animation: cubeExitPrev  var(--anim-dur) ease-in-out both; transform-origin: right center; }
+
+/* ═══════════════════════════════════════════════════════════
+   5. DEPTH  (slide + scale, KDE-like layered cards)
+═══════════════════════════════════════════════════════════ */
+@keyframes depthEnterNext { from { transform: translateX(48%) scale(0.82); opacity: 0; } to { transform: translateX(0) scale(1); opacity: 1; } }
+@keyframes depthExitNext  { from { transform: translateX(0) scale(1);      opacity: 1; } to { transform: translateX(-24%) scale(0.82); opacity: 0; } }
+@keyframes depthEnterPrev { from { transform: translateX(-48%) scale(0.82); opacity: 0; } to { transform: translateX(0) scale(1); opacity: 1; } }
+@keyframes depthExitPrev  { from { transform: translateX(0) scale(1);       opacity: 1; } to { transform: translateX(24%) scale(0.82); opacity: 0; } }
+
+[data-anim="depth"] .enter-next { animation: depthEnterNext var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+[data-anim="depth"] .exit-next  { animation: depthExitNext  var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+[data-anim="depth"] .enter-prev { animation: depthEnterPrev var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+[data-anim="depth"] .exit-prev  { animation: depthExitPrev  var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+/* ═══════════════════════════════════════════════════════════
+   6. FLIP  (card flip around vertical axis)
+═══════════════════════════════════════════════════════════ */
+@keyframes flipEnterNext { from { transform: rotateY(88deg);  } to { transform: rotateY(0); } }
+@keyframes flipExitNext  { from { transform: rotateY(0);      } to { transform: rotateY(-88deg); } }
+@keyframes flipEnterPrev { from { transform: rotateY(-88deg); } to { transform: rotateY(0); } }
+@keyframes flipExitPrev  { from { transform: rotateY(0);      } to { transform: rotateY(88deg); } }
+
+[data-anim="flip"] { perspective: 1400px; }
+[data-anim="flip"] .enter-next,
+[data-anim="flip"] .exit-next,
+[data-anim="flip"] .enter-prev,
+[data-anim="flip"] .exit-prev  { transform-origin: center center; backface-visibility: hidden; }
+[data-anim="flip"] .enter-next { animation: flipEnterNext var(--anim-dur) ease-in-out both; }
+[data-anim="flip"] .exit-next  { animation: flipExitNext  var(--anim-dur) ease-in-out both; }
+[data-anim="flip"] .enter-prev { animation: flipEnterPrev var(--anim-dur) ease-in-out both; }
+[data-anim="flip"] .exit-prev  { animation: flipExitPrev  var(--anim-dur) ease-in-out both; }
+
+/* ═══════════════════════════════════════════════════════════
+   7. SLIDE UP / DOWN  (GNOME workspaces)
+═══════════════════════════════════════════════════════════ */
+@keyframes slideUpEnterNext { from { transform: translateY(38px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideUpExitNext  { from { transform: translateY(0);    opacity: 1; } to { transform: translateY(-38px); opacity: 0; } }
+@keyframes slideUpEnterPrev { from { transform: translateY(-38px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideUpExitPrev  { from { transform: translateY(0);     opacity: 1; } to { transform: translateY(38px); opacity: 0; } }
+
+[data-anim="slideUp"] .enter-next { animation: slideUpEnterNext var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+[data-anim="slideUp"] .exit-next  { animation: slideUpExitNext  var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+[data-anim="slideUp"] .enter-prev { animation: slideUpEnterPrev var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+[data-anim="slideUp"] .exit-prev  { animation: slideUpExitPrev  var(--anim-dur) cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+
+/* ═══════════════════════════════════════════════════════════
+   8. VORTEX  — black hole: current tab spirals into a point,
+   new tab erupts from it. Exit accelerates inward (ease-in),
+   enter decelerates outward (ease-out). The brief overlap at
+   scale≈0 creates the "singularity" moment.
+═══════════════════════════════════════════════════════════ */
+@keyframes vortexExit {
+    0%   { transform: scale(1)    rotate(0deg);   opacity: 1; }
+    65%  { transform: scale(0.12) rotate(195deg); opacity: 0.7; }
+    100% { transform: scale(0)    rotate(230deg); opacity: 0; }
+}
+
+@keyframes vortexEnter {
+    0%   { transform: scale(0)    rotate(-230deg); opacity: 0; }
+    35%  { transform: scale(0.12) rotate(-195deg); opacity: 0.7; }
+    100% { transform: scale(1)    rotate(0deg);    opacity: 1; }
+}
+
+[data-anim="vortex"] .exit-next,
+[data-anim="vortex"] .exit-prev  { animation: vortexExit  var(--anim-dur) cubic-bezier(0.55, 0, 1, 0.45) both; transform-origin: center center; }
+[data-anim="vortex"] .enter-next,
+[data-anim="vortex"] .enter-prev { animation: vortexEnter var(--anim-dur) cubic-bezier(0, 0.55, 0.45, 1) both; transform-origin: center center; }
+
+/* ── Swipe: freeze backdrop-filter during slide to eliminate GPU shimmer ── */
+.tab-carousel--swiping .tab-card__content,
+.tab-carousel--swiping .tab-card__link,
+.tab-carousel--swiping .tab-card__banner-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1024px) { .tab-carousel { height: 400px; } }
+
+@media (max-width: 768px) {
+    .tab-carousel { height: auto; min-height: 450px; }
+    .tab-carousel__slide { padding: 0 5px; position: relative; height: auto; }
+}

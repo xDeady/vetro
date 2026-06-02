@@ -1,0 +1,14 @@
+.glass-container {
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-lg);
+}
+
+.glass-container--secondary {
+    background: var(--gl-bg-sec);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border-radius: var(--border-radius-md);
+}

@@ -1,0 +1,23 @@
+.glass-container {
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-lg);
+}
+
+.glass-card {
+    background: var(--gl-bg-sec);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-md);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        12px 12px 24px var(--neu-shadow-dark),
+        -12px -12px 24px var(--neu-shadow-light);
+}

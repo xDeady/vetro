@@ -1,0 +1,254 @@
+.app {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+}
+
+.app__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: background-image 0.5s ease-in-out;
+    z-index: 0;
+}
+
+.app__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Кнопка настроек в правом верхнем углу */
+.app__config-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow:
+        4px 4px 8px var(--neu-shadow-dark),
+        -4px -4px 8px var(--neu-shadow-light);
+}
+
+.app__config-button:hover {
+    transform: rotate(90deg) scale(1.1);
+    border-color: var(--gl-border-med);
+    color: var(--flavour-1);
+    box-shadow:
+        0 0 20px rgba(125, 174, 163, 0.3),
+        4px 4px 12px var(--neu-shadow-dark),
+        -4px -4px 12px var(--neu-shadow-light);
+}
+
+.app__config-button:active {
+    transform: rotate(90deg) scale(0.95);
+}
+
+/* Pencil / edit-layout button */
+.app__edit-button {
+    position: absolute;
+    top: 72px; /* 20 + 44 + 8 */
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow:
+        4px 4px 8px var(--neu-shadow-dark),
+        -4px -4px 8px var(--neu-shadow-light);
+}
+
+.app__edit-button:hover {
+    border-color: var(--gl-border-med);
+    color: var(--flavour-5);
+    transform: scale(1.1);
+}
+
+.app__edit-button.active {
+    color: var(--flavour-5);
+    border-color: var(--flavour-5);
+    box-shadow: 0 0 16px rgba(169, 182, 101, 0.35),
+        4px 4px 8px var(--neu-shadow-dark),
+        -4px -4px 8px var(--neu-shadow-light);
+}
+
+/* Edit mode panel — floating bottom bar */
+.app__layout-panel {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(18, 18, 22, 0.93);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    z-index: 500;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.app__layout-panel__hint {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    padding-right: 6px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    margin-right: 2px;
+}
+
+.app__layout-panel__btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.app__layout-panel__btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.app__layout-panel__btn--primary {
+    background: rgba(169, 182, 101, 0.18);
+    border-color: rgba(169, 182, 101, 0.4);
+    color: var(--flavour-5);
+}
+
+.app__layout-panel__btn--primary:hover {
+    background: rgba(169, 182, 101, 0.28);
+    color: #fff;
+}
+
+/* Extra gap in edit mode so drag handles don't overlap elements above */
+.app__content-wrapper--editing {
+    gap: 56px;
+    padding-top: 48px;
+}
+
+/* Центрирование контента */
+.app__center {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    padding: 20px;
+}
+
+.app__content-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.app__tab-container {
+    width: 100%;
+    height: 450px;
+}
+
+.loading {
+    color: var(--text-primary);
+    font-size: 18px;
+    text-align: center;
+    padding: 40px;
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow:
+        8px 8px 16px var(--neu-shadow-dark),
+        -8px -8px 16px var(--neu-shadow-light);
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 1024px) {
+    .app__tab-container {
+        height: 400px;
+    }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .app__config-button {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .app__content-wrapper {
+        max-width: 100%;
+        gap: 10px;
+    }
+
+    .app__tab-container {
+        height: auto;
+        min-height: 450px;
+    }
+
+    .app__center {
+        padding: 10px;
+        padding-top: 60px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

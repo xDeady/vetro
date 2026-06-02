@@ -1,0 +1,163 @@
+.status-bar {
+    width: 100%;
+    max-width: 1100px; /* Такая же ширина как у контейнера вкладок */
+    margin: 0 auto;
+    padding: 8px 16px;
+    background: var(--gl-bg);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-lg);
+}
+
+.status-bar__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* Вкладки в статус-баре */
+.status-bar__tabs {
+    display: flex;
+    position: relative;
+    gap: 8px;
+    flex: 1;
+}
+
+.status-bar__tab {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--gl-bg-sec);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.status-bar__tab:hover {
+    color: var(--text-primary);
+    border-color: var(--gl-border-med);
+    transform: translateY(-2px);
+}
+
+.status-bar__tab.active {
+    color: var(--tab-flavour);
+    border-color: var(--tab-flavour);
+    box-shadow: 0 0 15px var(--tab-flavour);
+}
+
+.status-bar__tab-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--tab-flavour);
+    opacity: 0.1;
+    pointer-events: none;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.1;
+    }
+    50% {
+        opacity: 0.2;
+    }
+    100% {
+        opacity: 0.1;
+    }
+}
+
+/* Время */
+.status-bar__time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+}
+
+/* Погода */
+.status-bar__weather {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Быстрая ссылка */
+.status-bar__fastlink {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gl-bg-sec);
+    backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate)) brightness(var(--gl-brightness));
+    border: 1px solid var(--gl-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.status-bar__fastlink:hover {
+    transform: scale(1.1) rotate(10deg);
+    border-color: var(--gl-border-med);
+}
+
+/* Hidden tab variant */
+.status-bar__tab.hidden-tab {
+    opacity: 0.45;
+    border-style: dashed;
+    position: relative;
+}
+
+.status-bar__tab.hidden-tab:hover {
+    opacity: 0.8;
+}
+
+.status-bar__tab.hidden-tab-active {
+    opacity: 1;
+}
+
+.status-bar__tab-hidden-icon {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    opacity: 0.7;
+}
+
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .status-bar__tab {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .status-bar__time span:not(:first-child) {
+        display: none;
+    }
+}

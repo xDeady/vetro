@@ -1,0 +1,196 @@
+.icon-picker {
+    position: relative;
+    width: 100%;
+}
+
+.icon-picker__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.icon-picker__trigger:hover,
+.icon-picker__trigger.open {
+    border-color: var(--border-medium);
+    background: var(--surface-primary);
+}
+
+.icon-picker__current-name {
+    flex: 1;
+    color: var(--text-secondary);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.icon-picker__chevron {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.icon-picker__chevron.rotated {
+    transform: rotate(180deg);
+}
+
+/* Panel — rendered via portal, position: fixed set inline by JS */
+.icon-picker__panel {
+    background: rgba(20, 20, 25, 0.97);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-sm);
+    padding: 10px;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+    animation: iconPickerIn 0.15s ease;
+}
+
+@keyframes iconPickerIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Search */
+.icon-picker__search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+}
+
+.icon-picker__search-icon {
+    color: rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.icon-picker__search {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #e0e0e0;
+    font-size: 13px;
+    outline: none;
+}
+
+.icon-picker__search::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.icon-picker__clear {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.15s;
+}
+
+.icon-picker__clear:hover {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Grid */
+.icon-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 3px;
+    max-height: 210px;
+    overflow-y: auto;
+}
+
+.icon-picker__grid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.icon-picker__grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.icon-picker__grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.icon-picker__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    min-width: 0;
+}
+
+.icon-picker__item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+.icon-picker__item.selected {
+    border-color: #7daea3;
+    color: #7daea3;
+    background: rgba(125, 174, 163, 0.12);
+}
+
+.icon-picker__item-name {
+    font-size: 9px;
+    text-align: center;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.icon-picker__item.selected .icon-picker__item-name {
+    color: #7daea3;
+}
+
+.icon-picker__item:hover .icon-picker__item-name {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.icon-picker__hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.25);
+    text-align: center;
+    margin: 6px 0 0;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.icon-picker__empty {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.3);
+    text-align: center;
+    padding: 20px 0;
+    grid-column: 1 / -1;
+    margin: 0;
+}
