@@ -605,7 +605,7 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
               <div className="about-header">
                 <Icons.Sparkles size={48} className="about-icon" />
                 <h2>Glassmorphic Startpage</h2>
-                <p className="about-version">{t('settings.about.version', { v: '1.0.0' })}</p>
+                <p className="about-version">{t('settings.about.version', { v: '2.0.0' })}</p>
               </div>
               <div className="about-content">
                 <h3>{t('settings.about.aboutTitle')}</h3>

@@ -1,16 +1,51 @@
-# React + Vite
+# Glassmorphic Startpage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Стартовая страница / новая вкладка для браузера в стиле glassmorphism, расширяемая платформой виджетов. Работает как обычное веб-приложение и как браузерное расширение (Chrome + Firefox, Manifest V3). Вдохновлена стартовыми страницами Tartarus и Dawn.
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Вкладки-страницы** с категориями ссылок, 8 типов анимаций переключения (swipe, vortex, fade, zoom, cube, depth, flip, slideUp), навигация колесом мыши и клавишами 1–9 / Alt+1–9
+- **Поиск** с несколькими движками и префиксами (`!g`, `!y`, `!r`, `!w`)
+- **Виджеты** (11 штук) с 4 режимами размещения — внутри вкладок, боковая панель, дашборд-сетка, вкладка-виджет:
+  - Продуктивность: Todo, заметки (Markdown), Pomodoro, обратный отсчёт, календарь
+  - Браузер: закладки, топ сайтов, история (только в расширении)
+  - Информация: RSS-ленты, крипто-тикеры (CoinGecko), цитата дня (офлайн)
+- **Темы**: Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula + выбор шрифта
+- **Настройка макета**: перетаскивание и масштабирование блоков прямо на странице
+- **i18n**: 10 языков + загрузка собственного перевода из JSON
+- **Экспорт/импорт** всего конфига и данных виджетов в JSON
+- **Онбординг** при первом запуске
+- Погода (OpenWeatherMap), часы, быстрая ссылка, регулируемый glass-эффект
 
-## React Compiler
+## Разработка
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev       # dev-сервер Vite
+npm test          # vitest
+npm run lint      # eslint
+npm run build     # сборка в dist/
+```
 
-## Expanding the ESLint configuration
+## Установка как расширение
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. `npm run build`
+2. Chrome: `chrome://extensions` → Developer mode → Load unpacked → выбрать `dist/`
+3. Firefox: `about:debugging` → This Firefox → Load Temporary Add-on → выбрать `dist/manifest.json`
+
+## Структура
+
+```
+src/
+  components/       UI-компоненты (поиск, карусель вкладок, статус-бар, и т.д.)
+  config/           ConfigModal, дефолтный конфиг, темы, онбординг
+  hooks/            useConfig, useWeather, useWidgetPlatform
+  i18n/             переводы и LocaleContext
+  widget-platform/  реестр, рантайм и 4 режима размещения виджетов
+  widgets/          реализации виджетов (по папке на виджет)
+  utils/            extensionStorage (browser.storage.sync/local + fallback), glassVars
+```
+
+Конфиг страницы хранится в `localStorage`, данные виджетов — в `browser.storage.sync` (с fallback на `localStorage` вне расширения), крупные кэши (RSS) — в `browser.storage.local`.
+
+Дизайн-документ и планы: `docs/superpowers/`.
