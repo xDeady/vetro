@@ -44,7 +44,7 @@ const TabCard = ({ tab, isActive, extraContent, widgetContent }) => {
 
       {/* Правая часть с категориями и ссылками */}
       <div className="tab-card__content">
-        {tab.widgetId && widgetContent
+        {tab.widgetId && widgetContent && isActive
           ? widgetContent
           : categories.length > 0
           ? categories.map((category, catIndex) => (

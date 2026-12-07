@@ -1,5 +1,5 @@
 import React from 'react';
-import { getEnabledWidgets } from './WidgetRegistry';
+import { getEnabledWidgets, getAllWidgets } from './WidgetRegistry';
 import { getInTabsContent } from './InTabsMode';
 import SidebarMode from './SidebarMode';
 import DashboardMode from './DashboardMode';
@@ -15,6 +15,13 @@ function useRuntime(widgetPlatform, config, activeTab, onTabChange) {
     dashboardContent: null,
     widgetContent: null,
   };
+
+  // Tab-as-widget resolves against ALL registered widgets — assigning a widget
+  // to a tab is itself the opt-in, the global enabled list doesn't apply.
+  if (mode === 'tabaswidget') {
+    result.widgetContent = TabAsWidgetMode.getWidgetContent(activeTab, getAllWidgets());
+    return result;
+  }
 
   if (widgets.length === 0) return result;
 
@@ -44,10 +51,6 @@ function useRuntime(widgetPlatform, config, activeTab, onTabChange) {
           onTabChange={onTabChange}
         />
       );
-      break;
-
-    case 'tabaswidget':
-      result.widgetContent = TabAsWidgetMode.getWidgetContent(activeTab, widgets);
       break;
 
     default:

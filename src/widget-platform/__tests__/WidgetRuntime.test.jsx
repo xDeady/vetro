@@ -55,6 +55,19 @@ describe('WidgetRuntime.useRuntime', () => {
     expect(screen.getByTestId('quote-widget')).toBeInTheDocument();
   });
 
+  it('tabaswidget mode ignores the enabled list — tab assignment is the opt-in', () => {
+    const { result } = renderHook(() =>
+      WidgetRuntime.useRuntime(
+        { mode: 'tabaswidget', enabled: [], layout: {} },
+        {},
+        { id: 'focus', widgetId: 'quote' },
+        () => {}
+      )
+    );
+    render(<div>{result.current.widgetContent}</div>);
+    expect(screen.getByTestId('quote-widget')).toBeInTheDocument();
+  });
+
   it('returns null extraContent when no widgets enabled', () => {
     const { result } = renderHook(() =>
       WidgetRuntime.useRuntime({ mode: 'intabs', enabled: [], layout: {} }, {}, null, () => {})

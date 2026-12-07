@@ -117,11 +117,22 @@ function AppInner({ configState }) {
 
     const handleWheel = (e) => {
       if (isConfigOpen || isEditMode) return;
+      if (!(e.target instanceof Element)) return;
+
       // Scrollable panels handle their own wheel — don't flip tabs under them
-      if (e.target instanceof Element &&
-          e.target.closest('.sidebar-mode__panel, .onboarding-overlay, .wg-scroll, .notes-widget__textarea')) {
+      if (e.target.closest('.sidebar-mode__panel, .onboarding-overlay, .wg-scroll, .notes-widget__textarea, .dashboard-mode')) {
         return;
       }
+
+      // The tab card scrolls when it has overflowing content (e.g. injected widgets);
+      // only flip tabs once it can't scroll further in the wheel direction
+      const card = e.target.closest('.tab-card__content');
+      if (card && card.scrollHeight > card.clientHeight) {
+        const atTop = card.scrollTop <= 0;
+        const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+      }
+
       e.preventDefault();
       if (wheelLockRef.current) return; // ignore rapid scroll events mid-animation
 

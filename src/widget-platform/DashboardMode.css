@@ -3,7 +3,12 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   width: 100%;
-  min-height: 450px;
+  height: 100%;
+  overflow-y: auto;
+  align-content: start;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gl-border-med) transparent;
 }
 
 .dashboard-mode__widget {

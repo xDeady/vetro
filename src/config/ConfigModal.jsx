@@ -498,6 +498,20 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
                         </label>
                       </div>
                     </div>
+                    <div className="config-field">
+                      <label>{t('settings.tabsSection.tabContent')}</label>
+                      <CustomSelect
+                        value={tab.widgetId || ''}
+                        onChange={v => updateTab(tabIdx, 'widgetId', v || null)}
+                        options={[
+                          { value: '', label: t('settings.tabsSection.contentLinks') },
+                          ...getAllWidgets().map(w => ({ value: w.id, label: w.name })),
+                        ]}
+                      />
+                      {tab.widgetId && (
+                        <small>{t('settings.tabsSection.tabContentHint')}</small>
+                      )}
+                    </div>
                   </div>
 
                   <div className="config-categories">
