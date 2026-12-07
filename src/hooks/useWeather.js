@@ -30,12 +30,8 @@ const useWeather = (config) => {
     const { enabled, location, apiKey, scale } = config.weather;
 
     if (!enabled || !apiKey) {
-      // Если погода отключена, устанавливаем тестовые данные
-      setWeather({
-        temp: 20,
-        condition: 'clear',
-        city: location || 'Moscow',
-      });
+      // Без ключа погоду не показываем (ключ задаётся в настройках)
+      setWeather(null);
       return;
     }
 
@@ -68,12 +64,7 @@ const useWeather = (config) => {
       } catch (err) {
         setError(err.message);
         console.error('Ошибка загрузки погоды:', err);
-        // Устанавливаем тестовые данные при ошибке
-        setWeather({
-          temp: 20,
-          condition: 'clear',
-          city: location,
-        });
+        setWeather(null);
       } finally {
         setLoading(false);
       }

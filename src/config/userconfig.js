@@ -9,7 +9,7 @@ const config = {
   weather: {
     enabled: true,
     location: 'Blagoveshchensk, Russia',
-    apiKey: '',
+    apiKey: '', // введите свой ключ OpenWeatherMap в Настройки → Погода
     scale: 'C',
   },
 

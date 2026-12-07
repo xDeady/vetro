@@ -2,12 +2,24 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Plus, Trash2, RefreshCw } from 'lucide-react';
 import useWidgetStorage from '../../widget-platform/useWidgetStorage';
 import { extensionStorage } from '../../utils/extensionStorage';
+import { getBrowserApi } from '../../utils/browserApi';
 import { useLocale } from '../../i18n/LocaleContext';
 import './RSSWidget.css';
 
 const CACHE_KEY = 'rss_cache';
 const CACHE_TTL = 30 * 60 * 1000;
 const MAX_ITEMS_PER_FEED = 8;
+
+// Host access is an optional permission — request the feed's origin at runtime
+// (must be called synchronously from the click handler to keep the user gesture).
+const requestOriginPermission = (url) => {
+  const api = getBrowserApi();
+  if (!api?.permissions?.request) return;
+  try {
+    const origin = `${new URL(url).origin}/*`;
+    api.permissions.request({ origins: [origin] }).catch(() => {});
+  } catch { /* invalid URL — feed will just fail to load */ }
+};
 
 export function parseFeed(xmlText, feedUrl) {
   const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
@@ -75,6 +87,7 @@ export default function RSSWidget() {
   const addFeed = () => {
     const url = draft.trim();
     if (!url || feeds.includes(url)) return;
+    requestOriginPermission(url);
     update(prev => ({ feeds: [...(prev.feeds || []), url] }));
     setDraft('');
     refresh([url]);

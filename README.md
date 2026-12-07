@@ -33,6 +33,10 @@ npm run build     # сборка в dist/
 2. Chrome: `chrome://extensions` → Developer mode → Load unpacked → выбрать `dist/`
 3. Firefox: `about:debugging` → This Firefox → Load Temporary Add-on → выбрать `dist/manifest.json`
 
+## Публикация в сторах
+
+`npm run package` собирает `release/glassmorphic-startpage-<version>.zip` для Chrome Web Store и addons.mozilla.org. Тексты листингов, обоснования разрешений и пошаговые инструкции: `docs/store-listing.md`. Политика конфиденциальности: `PRIVACY.md`.
+
 ## Структура
 
 ```
