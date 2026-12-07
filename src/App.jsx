@@ -139,17 +139,10 @@ function AppInner({ configState }) {
       if (isConfigOpen || isEditMode) return;
       if (!(e.target instanceof Element)) return;
 
-      // Scrollable areas handle their wheel; the tab card scrolls until it hits
-      // the edge in the wheel direction — only then do tabs flip
-      if (e.target.closest('.sidebar-mode__panel, .onboarding-overlay, .wg-scroll, .notes-widget__textarea, .dashboard-mode, .intabs-overlay__body')) {
+      // Wheel inside the tab card or over scrollable panels never flips tabs —
+      // it scrolls whatever is under the cursor
+      if (e.target.closest('.tab-card, .sidebar-mode__panel, .onboarding-overlay')) {
         return;
-      }
-
-      const scrollable = e.target.closest('.tab-card__content, .tab-card__scroll, .intabs-tiles');
-      if (scrollable && scrollable.scrollHeight > scrollable.clientHeight) {
-        const atTop = scrollable.scrollTop <= 0;
-        const atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1;
-        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
       }
 
       e.preventDefault();
