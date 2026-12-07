@@ -27,6 +27,7 @@ const ru = {
       general: 'Основные',
       weather: 'Погода',
       tabs: 'Вкладки',
+      widgets: 'Виджеты',
       about: 'О проекте',
     },
     buttons: {
@@ -117,6 +118,16 @@ const ru = {
       desc: 'Создано xDeady с использованием React, Vite и CSS Glassmorphism + Neumorphism. Вдохновлено стартовыми страницами Tartarus и Dawn.',
       support: 'Поддержать',
       stack: 'Технологии',
+    },
+    widgets: {
+      modeTitle: 'Размещение виджетов',
+      mode: 'Режим:',
+      modeInTabs: 'Внутри вкладок',
+      modeSidebar: 'Боковая панель',
+      modeDashboard: 'Дашборд',
+      modeTabAsWidget: 'Вкладка-виджет',
+      enabled: 'Включённые виджеты',
+      none: 'Виджеты пока недоступны.',
     },
   },
 };

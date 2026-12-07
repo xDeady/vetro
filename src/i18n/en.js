@@ -27,6 +27,7 @@ const en = {
       general: 'General',
       weather: 'Weather',
       tabs: 'Tabs',
+      widgets: 'Widgets',
       about: 'About',
     },
     buttons: {
@@ -117,6 +118,16 @@ const en = {
       desc: 'Built by xDeady with React, Vite, and CSS Glassmorphism + Neumorphism. Inspired by Tartarus and Dawn startpages.',
       support: 'Support',
       stack: 'Stack',
+    },
+    widgets: {
+      modeTitle: 'Widget Placement',
+      mode: 'Mode:',
+      modeInTabs: 'Inside Tabs',
+      modeSidebar: 'Sidebar Panel',
+      modeDashboard: 'Dashboard Grid',
+      modeTabAsWidget: 'Tab as Widget',
+      enabled: 'Enabled Widgets',
+      none: 'No widgets available yet.',
     },
   },
 };

@@ -15,7 +15,11 @@ export default defineConfig([
     plugins: { 'react-refresh': reactRefresh },
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        chrome: 'readonly',
+        browser: 'readonly',
+      },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
@@ -23,8 +27,8 @@ export default defineConfig([
       },
     },
     rules: {
-      'react-refresh/only-export-components': ['warn', { allowExportNames: ['useLocale'] }],
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'react-refresh/only-export-components': ['warn', { allowExportNames: ['useLocale', 'getInTabsContent'] }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
   {

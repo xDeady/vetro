@@ -6,6 +6,9 @@ import StatusBar from './components/status/StatusBar';
 import ConfigModal from './config/ConfigModal';
 import useConfig from './hooks/useConfig';
 import useWeather from './hooks/useWeather';
+import useWidgetPlatform from './hooks/useWidgetPlatform';
+import WidgetRuntime from './widget-platform/WidgetRuntime';
+import './widget-platform/registerWidgets';
 import { LocaleProvider, useLocale } from './i18n/LocaleContext';
 import { applyGlassVars } from './utils/glassVars';
 import LayoutItem from './components/layout/LayoutItem';
@@ -17,6 +20,7 @@ function AppInner({ configState }) {
   const { config, activeTab, changeTab, updateConfig, resetToDefault, isLoading } = configState;
   const { weather } = useWeather(config);
   const { t } = useLocale();
+  const { widgetPlatform, updateWidgetPlatform } = useWidgetPlatform();
   const [isConfigOpen, setIsConfigOpen] = useState(false);
   const [isPeeking, setIsPeeking] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
@@ -31,6 +35,9 @@ function AppInner({ configState }) {
     setTabDir(dir);
     changeTab(tab);
   }, [changeTab]);
+
+  const { sidebarElement, extraContent, dashboardContent, widgetContent } =
+    WidgetRuntime.useRuntime(widgetPlatform, config, activeTab, changeTab);
 
   // Active layout: local edit state while in edit mode, persisted config otherwise
   const activeLayout = isEditMode ? (editLayout || {}) : (config.layout || {});
@@ -225,18 +232,22 @@ function AppInner({ configState }) {
             wrapperRef={wrapperRef}
           >
             <div className="app__tab-container">
-              <TabCarousel
-                tabs={config.tabs}
-                activeTab={activeTab}
-                onTabChange={(tab) => {
-                  const visibleTabs = config.tabs.filter(t => !t.hidden);
-                  const currIdx = visibleTabs.findIndex(t => t.id === activeTab?.id);
-                  const nextIdx = visibleTabs.findIndex(t => t.id === tab.id);
-                  navigateTo(tab, nextIdx >= currIdx ? 'next' : 'prev');
-                }}
-                animation={config.interface?.tabAnimation || 'slide'}
-                direction={tabDir}
-              />
+              {dashboardContent || (
+                <TabCarousel
+                  tabs={config.tabs}
+                  activeTab={activeTab}
+                  onTabChange={(tab) => {
+                    const visibleTabs = config.tabs.filter(t => !t.hidden);
+                    const currIdx = visibleTabs.findIndex(t => t.id === activeTab?.id);
+                    const nextIdx = visibleTabs.findIndex(t => t.id === tab.id);
+                    navigateTo(tab, nextIdx >= currIdx ? 'next' : 'prev');
+                  }}
+                  animation={config.interface?.tabAnimation || 'slide'}
+                  direction={tabDir}
+                  extraContent={extraContent}
+                  widgetContent={widgetContent}
+                />
+              )}
             </div>
           </LayoutItem>
 
@@ -284,7 +295,11 @@ function AppInner({ configState }) {
           setIsConfigOpen(false);
         }}
         onReset={resetToDefault}
+        widgetPlatform={widgetPlatform}
+        onSaveWidgetPlatform={updateWidgetPlatform}
       />
+
+      {sidebarElement}
     </div>
   );
 }

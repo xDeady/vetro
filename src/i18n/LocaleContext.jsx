@@ -22,7 +22,8 @@ export function LocaleProvider({ children, config }) {
   const customTranslations = config?.locale?.customTranslations ?? null;
 
   const value = useMemo(() => {
-    const base = BUILT_IN[lang] || en;
+    // Partial locales fall back to English for missing keys
+    const base = lang === 'en' ? en : mergeDeep(en, BUILT_IN[lang] || {});
     const translations =
       lang === 'custom' && customTranslations
         ? mergeDeep(en, customTranslations)

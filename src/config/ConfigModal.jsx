@@ -7,6 +7,7 @@ import { LANGUAGE_NAMES } from '../i18n/localeData';
 import en from '../i18n/en';
 import CustomSelect from '../components/ui/CustomSelect';
 import { applyGlassVars } from '../utils/glassVars';
+import { getAllWidgets } from '../widget-platform/WidgetRegistry';
 import './ConfigModal.css';
 
 const validateConfig = (cfg) => {
@@ -35,7 +36,7 @@ const handleImageUpload = (event, callback) => {
   event.target.value = '';
 };
 
-const ConfigModal = ({ isOpen, onClose, config, onSave, onReset }) => {
+const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform, onSaveWidgetPlatform }) => {
   const { t } = useLocale();
   const [activeSection, setActiveSection] = useState('general');
   const [editedConfig, setEditedConfig] = useState(() => structuredClone(config));
@@ -226,6 +227,7 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset }) => {
             { id: 'general', icon: 'Settings', label: t('settings.nav.general') },
             { id: 'weather', icon: 'Cloud', label: t('settings.nav.weather') },
             { id: 'tabs', icon: 'Layout', label: t('settings.nav.tabs') },
+            { id: 'widgets', icon: 'Puzzle', label: t('settings.nav.widgets') },
             { id: 'about', icon: 'Info', label: t('settings.nav.about') },
           ].map(({ id, icon, label }) => {
             const Icon = Icons[icon];
@@ -504,6 +506,52 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset }) => {
               ))}
             </div>
           )}
+
+          {/* Widgets */}
+          {activeSection === 'widgets' && (() => {
+            const allWidgets = getAllWidgets();
+            const enabled = widgetPlatform?.enabled || [];
+            const toggleWidget = (id, checked) => {
+              const next = checked ? [...enabled, id] : enabled.filter(w => w !== id);
+              onSaveWidgetPlatform?.({ enabled: next });
+            };
+            return (
+              <div className="config-section">
+                <h3 className="config-section__title">{t('settings.widgets.modeTitle')}</h3>
+                <div className="config-field">
+                  <label>{t('settings.widgets.mode')}</label>
+                  <CustomSelect
+                    value={widgetPlatform?.mode || 'intabs'}
+                    onChange={v => onSaveWidgetPlatform?.({ mode: v })}
+                    options={[
+                      { value: 'intabs',      label: t('settings.widgets.modeInTabs') },
+                      { value: 'sidebar',     label: t('settings.widgets.modeSidebar') },
+                      { value: 'dashboard',   label: t('settings.widgets.modeDashboard') },
+                      { value: 'tabaswidget', label: t('settings.widgets.modeTabAsWidget') },
+                    ]}
+                  />
+                </div>
+
+                <h3 className="config-section__title">{t('settings.widgets.enabled')}</h3>
+                {allWidgets.length === 0 ? (
+                  <p className="config-widgets-empty">{t('settings.widgets.none')}</p>
+                ) : (
+                  allWidgets.map(w => (
+                    <div key={w.id} className="config-field config-field--checkbox">
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={enabled.includes(w.id)}
+                          onChange={e => toggleWidget(w.id, e.target.checked)}
+                        />
+                        {w.name}
+                      </label>
+                    </div>
+                  ))
+                )}
+              </div>
+            );
+          })()}
 
           {/* About */}
           {activeSection === 'about' && (
