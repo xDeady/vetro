@@ -140,7 +140,7 @@ function AppInner({ configState }) {
       if (!(e.target instanceof Element)) return;
 
       // Scrollable panels handle their own wheel — don't flip tabs under them
-      if (e.target.closest('.sidebar-mode__panel, .onboarding-overlay, .wg-scroll, .notes-widget__textarea, .dashboard-mode')) {
+      if (e.target.closest('.sidebar-mode__panel, .onboarding-overlay, .wg-scroll, .notes-widget__textarea, .dashboard-mode, .intabs-overlay__body')) {
         return;
       }
 

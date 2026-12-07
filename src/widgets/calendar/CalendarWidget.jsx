@@ -61,9 +61,9 @@ export default function CalendarWidget() {
   return (
     <div className="wg">
       <div className="calendar__header">
-        <button className="wg-icon-btn" onClick={() => shiftMonth(-1)}><ChevronLeft size={15} /></button>
+        <button className="wg-icon-btn" aria-label="Previous month" onClick={() => shiftMonth(-1)}><ChevronLeft size={15} /></button>
         <span className="calendar__month">{monthLabel}</span>
-        <button className="wg-icon-btn" onClick={() => shiftMonth(1)}><ChevronRight size={15} /></button>
+        <button className="wg-icon-btn" aria-label="Next month" onClick={() => shiftMonth(1)}><ChevronRight size={15} /></button>
       </div>
 
       <div className="calendar__grid">

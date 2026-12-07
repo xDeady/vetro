@@ -43,7 +43,7 @@ const TabCard = ({ tab, isActive, extraContent, widgetContent, dashboardContent 
       </div>
 
       {/* Правая часть с категориями и ссылками */}
-      <div className="tab-card__content">
+      <div className={`tab-card__content${extraContent ? ' tab-card__content--with-widgets' : ''}`}>
         {tab.isDashboard && dashboardContent
           ? dashboardContent
           : tab.widgetId && widgetContent && isActive

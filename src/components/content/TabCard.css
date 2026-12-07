@@ -80,6 +80,13 @@
         -8px -8px 16px var(--neu-shadow-light);
     height: 100%; /* На всю высоту родителя */
     min-height: 0; /* allow the flex item to shrink so overflow-y can engage */
+    position: relative; /* anchor for the expanded-widget overlay */
+}
+
+/* Flex column when widget tiles are present — pins the tile strip to the bottom */
+.tab-card__content--with-widgets {
+    display: flex;
+    flex-direction: column;
 }
 
 .tab-card__category {
