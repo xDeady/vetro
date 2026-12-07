@@ -1,0 +1,124 @@
+/* Shared widget UI primitives — Visual Style Contract:
+   only existing CSS vars, no hardcoded colors. */
+
+.wg {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.wg-scroll {
+  overflow-y: auto;
+  max-height: 320px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gl-border-med) transparent;
+}
+
+.wg-empty {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.wg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wg-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--gl-bg-sec);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--border-radius-sm);
+  padding: 7px 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.wg-input:focus { border-color: var(--gl-border-med); }
+.wg-input::placeholder { color: var(--text-muted); }
+
+.wg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--gl-bg);
+  border: 1px solid var(--gl-border-med);
+  border-radius: var(--border-radius-sm);
+  padding: 7px 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.wg-btn:hover { color: var(--text-primary); background: var(--gl-bg-sec); }
+.wg-btn--icon { padding: 6px; }
+.wg-btn--accent {
+  border-color: var(--flavour-1);
+  color: var(--flavour-1);
+}
+.wg-btn--accent:hover { background: var(--gl-bg-sec); color: var(--flavour-1); }
+
+.wg-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gl-bg-sec);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--border-radius-sm);
+  padding: 8px 10px;
+}
+
+.wg-item__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 3px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+.wg-icon-btn:hover { color: var(--text-primary); }
+.wg-icon-btn--danger:hover { color: var(--flavour-3); }
+
+.wg-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wg-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gl-bg-sec);
+  overflow: hidden;
+}
+.wg-progress__fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--flavour-1);
+  transition: width 0.5s linear;
+}

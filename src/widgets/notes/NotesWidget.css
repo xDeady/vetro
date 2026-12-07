@@ -1,0 +1,54 @@
+.notes-widget__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.notes-widget__note {
+  background: var(--gl-bg-sec);
+  border: 1px solid var(--gl-border);
+  border-left: 3px solid var(--flavour-1);
+  border-radius: var(--border-radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 90px;
+}
+
+.notes-widget__note-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.notes-widget__textarea {
+  flex: 1;
+  min-height: 70px;
+  resize: vertical;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 1.45;
+}
+
+.notes-widget__preview {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  cursor: text;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.notes-widget__preview code {
+  background: var(--gl-bg);
+  border: 1px solid var(--gl-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+}

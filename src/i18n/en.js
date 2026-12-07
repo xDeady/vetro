@@ -16,6 +16,48 @@ const en = {
   tabCard: {
     noLinks: 'No links',
   },
+  widgets: {
+    todo: {
+      placeholder: 'Add a task…',
+      add: 'Add task',
+      empty: 'No tasks yet',
+      remaining: '{n} left',
+      clearDone: 'Clear done',
+      priority: { low: 'Low priority', med: 'Medium priority', high: 'High priority' },
+    },
+    notes: {
+      add: 'Add note',
+      empty: 'No notes yet',
+      placeholder: 'Write… (**bold**, *italic*, `code`)',
+      color: 'Change color',
+    },
+    pomodoro: {
+      name: 'Pomodoro',
+      work: 'Focus',
+      break: 'Break',
+      start: 'Start',
+      pause: 'Pause',
+      reset: 'Reset',
+      workMin: 'Focus, min',
+      breakMin: 'Break, min',
+      sessionsToday: 'Sessions today: {n}',
+      workDone: 'Focus session complete — take a break!',
+      breakDone: 'Break over — back to work!',
+    },
+    countdown: {
+      placeholder: 'Event name',
+      add: 'Add event',
+      empty: 'No events',
+      days: '{n} d',
+      today: 'today!',
+      past: 'passed',
+    },
+    calendar: {
+      placeholder: 'Event for selected day…',
+      addEvent: 'Add event',
+      empty: 'No events this day',
+    },
+  },
   iconPicker: {
     search: 'Search icons...',
     showing: 'First {count} shown — type to filter',
