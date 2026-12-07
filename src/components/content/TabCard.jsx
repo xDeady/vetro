@@ -25,6 +25,43 @@ const TabCard = ({ tab, isActive, extraContent, widgetContent, dashboardContent 
   // Проверяем наличие categories
   const categories = tab.categories || [];
 
+  const mainContent = tab.isDashboard && dashboardContent
+    ? dashboardContent
+    : tab.widgetId && widgetContent && isActive
+    ? widgetContent
+    : categories.length > 0
+    ? categories.map((category, catIndex) => (
+      <div key={catIndex} className="tab-card__category">
+        <h3 className="tab-card__category-title">{category.name || 'Category'}</h3>
+        <div className="tab-card__links">
+          {(category.links || []).map((link, linkIndex) => {
+            const IconComponent = getIcon(link.icon);
+            return (
+              <a
+                key={linkIndex}
+                href={link.url || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tab-card__link"
+                title={link.fullName || link.name}
+              >
+                <div className="tab-card__link-icon-wrapper">
+                  <IconComponent
+                    size={24}
+                    style={{ color: link.iconColor || '#ffffff' }}
+                  />
+                </div>
+                <span className="tab-card__link-name">{link.name || 'link'}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    ))
+    : (
+      <div className="tab-card__empty">{t('tabCard.noLinks')}</div>
+    );
+
   return (
     <div className="tab-card" ref={cardRef}>
       {/* Левая часть с GIF и названием */}
@@ -42,44 +79,13 @@ const TabCard = ({ tab, isActive, extraContent, widgetContent, dashboardContent 
         />
       </div>
 
-      {/* Правая часть с категориями и ссылками */}
+      {/* Правая часть: скроллящийся контент + закреплённая панель виджетов */}
       <div className={`tab-card__content${extraContent ? ' tab-card__content--with-widgets' : ''}`}>
-        {tab.isDashboard && dashboardContent
-          ? dashboardContent
-          : tab.widgetId && widgetContent && isActive
-          ? widgetContent
-          : categories.length > 0
-          ? categories.map((category, catIndex) => (
-            <div key={catIndex} className="tab-card__category">
-              <h3 className="tab-card__category-title">{category.name || 'Category'}</h3>
-              <div className="tab-card__links">
-                {(category.links || []).map((link, linkIndex) => {
-                  const IconComponent = getIcon(link.icon);
-                  return (
-                    <a
-                      key={linkIndex}
-                      href={link.url || '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="tab-card__link"
-                      title={link.fullName || link.name}
-                    >
-                      <div className="tab-card__link-icon-wrapper">
-                        <IconComponent
-                          size={24}
-                          style={{ color: link.iconColor || '#ffffff' }}
-                        />
-                      </div>
-                      <span className="tab-card__link-name">{link.name || 'link'}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          ))
-          : (
-            <div className="tab-card__empty">{t('tabCard.noLinks')}</div>
-          )}
+        {extraContent ? (
+          <div className="tab-card__scroll">{mainContent}</div>
+        ) : (
+          mainContent
+        )}
         {extraContent}
       </div>
     </div>
