@@ -51,8 +51,16 @@ function AppInner({ configState }) {
     changeTab(tab);
   }, [changeTab]);
 
-  const { sidebarElement, extraContent, dashboardContent, widgetContent } =
-    WidgetRuntime.useRuntime(widgetPlatform, config, activeTab, changeTab);
+  // Pin/unpin a widget on the main panel
+  const togglePin = (id) => {
+    const pinned = widgetPlatform.pinned || [];
+    updateWidgetPlatform({
+      pinned: pinned.includes(id) ? pinned.filter(w => w !== id) : [...pinned, id],
+    });
+  };
+
+  const { sidebarElement, extraContent, dashboardContent, widgetContent, pinnedContent } =
+    WidgetRuntime.useRuntime(widgetPlatform, config, activeTab, changeTab, togglePin);
 
   // Dashboard mode adds a virtual tab at the end instead of replacing the carousel
   const configTabs = config?.tabs;
@@ -141,7 +149,7 @@ function AppInner({ configState }) {
 
       // Wheel inside the tab card or over scrollable panels never flips tabs —
       // it scrolls whatever is under the cursor
-      if (e.target.closest('.tab-card, .sidebar-mode__panel, .onboarding-overlay')) {
+      if (e.target.closest('.tab-card, .sidebar-mode__panel, .onboarding-overlay, .pinned-panel')) {
         return;
       }
 
@@ -300,6 +308,19 @@ function AppInner({ configState }) {
               />
             </div>
           </LayoutItem>
+
+          {pinnedContent && (
+            <LayoutItem
+              label="Pinned Widgets"
+              item={getItem('pinnedWidgets')}
+              onChange={(ch) => updateItem('pinnedWidgets', ch)}
+              onReset={() => resetItem('pinnedWidgets')}
+              isEditMode={isEditMode}
+              wrapperRef={wrapperRef}
+            >
+              {pinnedContent}
+            </LayoutItem>
+          )}
 
           <LayoutItem
             label="Status Bar"

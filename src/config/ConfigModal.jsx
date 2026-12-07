@@ -599,18 +599,36 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
                 {allWidgets.length === 0 ? (
                   <p className="config-widgets-empty">{t('settings.widgets.none')}</p>
                 ) : (
-                  allWidgets.map(w => (
-                    <div key={w.id} className="config-field config-field--checkbox">
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={enabled.includes(w.id)}
-                          onChange={e => toggleWidget(w.id, e.target.checked)}
-                        />
-                        {w.name}
-                      </label>
-                    </div>
-                  ))
+                  allWidgets.map(w => {
+                    const isPinned = (widgetPlatform?.pinned || []).includes(w.id);
+                    const togglePinned = () => {
+                      const pinned = widgetPlatform?.pinned || [];
+                      onSaveWidgetPlatform?.({
+                        pinned: isPinned ? pinned.filter(id => id !== w.id) : [...pinned, w.id],
+                      });
+                    };
+                    return (
+                      <div key={w.id} className="config-field config-field--checkbox config-widget-row">
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={enabled.includes(w.id)}
+                            onChange={e => toggleWidget(w.id, e.target.checked)}
+                          />
+                          {w.name}
+                        </label>
+                        <button
+                          type="button"
+                          className="config-icon-btn config-icon-btn--subtle"
+                          style={isPinned ? { color: 'var(--flavour-1)' } : undefined}
+                          onClick={togglePinned}
+                          title={isPinned ? t('widgets.common.unpin') : t('widgets.common.pin')}
+                        >
+                          {isPinned ? <Icons.PinOff size={13} /> : <Icons.Pin size={13} />}
+                        </button>
+                      </div>
+                    );
+                  })
                 )}
               </div>
             );

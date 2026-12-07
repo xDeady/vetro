@@ -35,6 +35,15 @@ describe('useWidgetPlatform', () => {
     expect(result.current.widgetPlatform.enabled).toEqual(['todo']);
   });
 
+  it('merges defaults into configs saved by older versions (no pinned key)', async () => {
+    extensionStorage.get.mockResolvedValue({
+      widgetPlatform: { mode: 'sidebar', enabled: ['todo'], layout: {} },
+    });
+    const { result } = renderHook(() => useWidgetPlatform());
+    await act(async () => {});
+    expect(result.current.widgetPlatform.pinned).toEqual([]);
+  });
+
   it('updateWidgetPlatform merges and persists changes', async () => {
     const { result } = renderHook(() => useWidgetPlatform());
     await act(async () => {});

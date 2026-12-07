@@ -60,6 +60,8 @@ const en = {
     common: {
       extensionOnly: 'Available only in the browser extension',
       grantAccess: 'Grant access',
+      pin: 'Pin to main panel',
+      unpin: 'Unpin from main panel',
     },
     bookmarks: {
       search: 'Search bookmarks…',

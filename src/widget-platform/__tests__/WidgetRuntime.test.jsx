@@ -82,4 +82,22 @@ describe('WidgetRuntime.useRuntime', () => {
     );
     expect(result.current.extraContent).toBeNull();
   });
+
+  it('renders pinnedContent for pinned widgets even when not enabled', () => {
+    const { result } = renderHook(() =>
+      WidgetRuntime.useRuntime(
+        { mode: 'intabs', enabled: [], layout: {}, pinned: ['quote'] },
+        {}, null, () => {}, () => {}
+      )
+    );
+    render(<div>{result.current.pinnedContent}</div>);
+    expect(screen.getByTestId('quote-widget')).toBeInTheDocument();
+  });
+
+  it('pinnedContent is null when nothing is pinned', () => {
+    const { result } = renderHook(() =>
+      WidgetRuntime.useRuntime({ mode: 'intabs', enabled: ['quote'], layout: {}, pinned: [] }, {}, null, () => {})
+    );
+    expect(result.current.pinnedContent).toBeNull();
+  });
 });

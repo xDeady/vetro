@@ -20,6 +20,7 @@
 }
 
 .intabs-tiles__tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -55,6 +56,26 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.intabs-tiles__pin {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+.intabs-tiles__tile:hover .intabs-tiles__pin { opacity: 1; }
+.intabs-tiles__pin:hover { color: var(--text-primary); }
+.intabs-tiles__pin--active { opacity: 1; color: var(--flavour-1); }
 
 /* Expanded widget overlay covering the card's content area */
 .intabs-overlay {
@@ -93,7 +114,13 @@
   border-left: 3px solid var(--flavour-1);
 }
 
-.intabs-overlay__close {
+.intabs-overlay__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.intabs-overlay__action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -105,7 +132,8 @@
   border-radius: 6px;
   transition: color 0.15s;
 }
-.intabs-overlay__close:hover { color: var(--text-primary); }
+.intabs-overlay__action:hover { color: var(--text-primary); }
+.intabs-overlay__action--active { color: var(--flavour-1); }
 
 .intabs-overlay__body {
   flex: 1;
