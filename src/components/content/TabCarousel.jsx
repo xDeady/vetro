@@ -13,7 +13,7 @@ const DURATIONS = {
   slideUp: 480,
 };
 
-const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', direction = 'next' }) => {
+const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', direction = 'next', extraContent, widgetContent }) => {
   const [anim, setAnim] = useState({ current: activeTab, outgoing: null, dir: 'next', seq: 0 });
   const timerRef   = useRef(null);
   const animRef    = useRef(anim);
@@ -94,7 +94,7 @@ const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', directi
       key={`slide-${anim.seq - 1}`}
       className={`tab-carousel__slide${!isSwipe ? ` exit-${anim.dir}` : ''}`}
     >
-      <TabCard tab={anim.outgoing} isActive={isSwipe} />
+      <TabCard tab={anim.outgoing} isActive={isSwipe} extraContent={extraContent} widgetContent={widgetContent} />
     </div>
   ) : null;
 
@@ -104,7 +104,7 @@ const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', directi
       key={`slide-${anim.seq}`}
       className={`tab-carousel__slide${animating && !isSwipe ? ` enter-${anim.dir}` : ''}`}
     >
-      <TabCard tab={anim.current} isActive={true} />
+      <TabCard tab={anim.current} isActive={true} extraContent={extraContent} widgetContent={widgetContent} />
     </div>
   ) : null;
 
