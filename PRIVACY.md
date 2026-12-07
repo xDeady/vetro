@@ -1,10 +1,10 @@
-# Privacy Policy — Glassmorphic Startpage
+# Privacy Policy — Vetro
 
 **Last updated: 2026-12-07**
 
 ## English
 
-Glassmorphic Startpage ("the extension") does **not collect, transmit, or sell any user data**.
+Vetro ("the extension") does **not collect, transmit, or sell any user data**.
 
 - All settings, tabs, and widget data (tasks, notes, events, feeds) are stored **locally** — in `localStorage` and the browser's `storage.sync`/`storage.local` APIs. Sync, if enabled, is performed by your browser vendor (Google/Mozilla) under their own privacy policies; the developer has no access to it.
 - The extension makes network requests only to:
@@ -19,7 +19,7 @@ Contact: see the support links on the extension's store page.
 
 ## Русский
 
-Расширение Glassmorphic Startpage **не собирает, не передаёт и не продаёт данные пользователей**.
+Расширение Vetro **не собирает, не передаёт и не продаёт данные пользователей**.
 
 - Все настройки, вкладки и данные виджетов (задачи, заметки, события, ленты) хранятся **локально** — в `localStorage` и API браузера `storage.sync`/`storage.local`. Синхронизация, если включена, выполняется вашим браузером (Google/Mozilla) по их собственным политикам конфиденциальности; разработчик не имеет к ней доступа.
 - Сетевые запросы выполняются только к:

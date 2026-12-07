@@ -1,4 +1,4 @@
-# Glassmorphic Startpage
+# Vetro
 
 Стартовая страница / новая вкладка для браузера в стиле glassmorphism, расширяемая платформой виджетов. Работает как обычное веб-приложение и как браузерное расширение (Chrome + Firefox, Manifest V3). Вдохновлена стартовыми страницами Tartarus и Dawn.
 
@@ -35,7 +35,7 @@ npm run build     # сборка в dist/
 
 ## Публикация в сторах
 
-`npm run package` собирает `release/glassmorphic-startpage-<version>.zip` для Chrome Web Store и addons.mozilla.org. Тексты листингов, обоснования разрешений и пошаговые инструкции: `docs/store-listing.md`. Политика конфиденциальности: `PRIVACY.md`.
+`npm run package` собирает `release/vetro-<version>.zip` для Chrome Web Store и addons.mozilla.org. Тексты листингов, обоснования разрешений и пошаговые инструкции: `docs/store-listing.md`. Политика конфиденциальности: `PRIVACY.md`.
 
 ## Структура
 

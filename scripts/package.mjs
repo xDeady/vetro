@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, mkdirSync } from 'node:fs';
 
 const manifest = JSON.parse(readFileSync('public/manifest.json', 'utf8'));
-const zipName = `glassmorphic-startpage-${manifest.version}.zip`;
+const zipName = `vetro-${manifest.version}.zip`;
 
 execSync('npm run build', { stdio: 'inherit' });
 mkdirSync('release', { recursive: true });

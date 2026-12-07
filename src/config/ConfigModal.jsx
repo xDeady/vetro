@@ -639,7 +639,7 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
             <div className="config-section config-section--about">
               <div className="about-header">
                 <Icons.Sparkles size={48} className="about-icon" />
-                <h2>Glassmorphic Startpage</h2>
+                <h2>Vetro</h2>
                 <p className="about-version">{t('settings.about.version', { v: '2.0.0' })}</p>
               </div>
               <div className="about-content">

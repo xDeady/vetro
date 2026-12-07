@@ -20,7 +20,7 @@ npm run package
 
 ## Тексты листинга
 
-**Название:** Glassmorphic Startpage
+**Название:** Vetro — Glass New Tab
 
 **Краткое описание (EN):**
 A glassmorphism new tab page with widgets: todo, notes, pomodoro, calendar, RSS, bookmarks, history, crypto tickers and quotes. Themes, layouts, 10 languages.
@@ -74,7 +74,7 @@ A glassmorphism new tab page with widgets: todo, notes, pomodoro, calendar, RSS,
 ## Chrome Web Store
 
 1. Регистрация разработчика: https://chrome.google.com/webstore/devconsole ($5 однократно).
-2. New item → загрузить `release/glassmorphic-startpage-2.0.0.zip`.
+2. New item → загрузить `release/vetro-2.0.0.zip`.
 3. Заполнить Store listing (тексты выше), загрузить иконку 512 и скриншоты.
 4. Privacy practices: указать URL политики (PRIVACY.md), отметить «не собирает данные», дать обоснования разрешений из таблицы.
 5. Publish. Первое ревью обычно 1–7 дней (широкие host-права могут продлить).
