@@ -77,14 +77,15 @@
 .intabs-tiles__pin:hover { color: var(--text-primary); }
 .intabs-tiles__pin--active { opacity: 1; color: var(--flavour-1); }
 
-/* Expanded widget overlay covering the card's content area */
-.intabs-overlay {
+/* Expanded widget overlay covering the card's content area.
+   Selector outranks liquid-glass.css `.tab-card__content > * { position: relative }` */
+.tab-card__content > .intabs-overlay {
   position: absolute;
   inset: 0;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  background: var(--gl-bg);
+  background: rgba(20, 20, 28, 0.88);
   backdrop-filter: blur(calc(var(--gl-blur) * 2)) saturate(var(--gl-saturate));
   -webkit-backdrop-filter: blur(calc(var(--gl-blur) * 2)) saturate(var(--gl-saturate));
   border-radius: var(--border-radius-lg);
