@@ -44,6 +44,12 @@ const config = {
     tabAnimation: 'fade',
   },
 
+  // Тема оформления (пресет + шрифт)
+  theme: {
+    preset: 'default',
+    font: 'Roboto',
+  },
+
   // Пользовательский макет страницы (null = дефолтный вид)
   layout: null,
 

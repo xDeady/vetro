@@ -8,7 +8,7 @@
   width: 100%;
   color: var(--text-primary);
   font-size: 13px;
-  font-family: 'Nunito', sans-serif;
+  font-family: var(--font-family);
 }
 
 .wg-scroll {

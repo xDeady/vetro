@@ -7,6 +7,8 @@ import { LANGUAGE_NAMES } from '../i18n/localeData';
 import en from '../i18n/en';
 import CustomSelect from '../components/ui/CustomSelect';
 import { applyGlassVars } from '../utils/glassVars';
+import { applyTheme, THEME_PRESETS, FONT_OPTIONS } from './themes/presets';
+import { extensionStorage } from '../utils/extensionStorage';
 import { getAllWidgets } from '../widget-platform/WidgetRegistry';
 import './ConfigModal.css';
 
@@ -58,8 +60,19 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
     showStatus(t('settings.buttons.saved'));
   };
 
-  const handleExport = () => {
-    const dataStr = JSON.stringify(editedConfig, null, 2);
+  const handleExport = async () => {
+    // Full bundle: page config + widget platform settings + per-widget data
+    const widgets = getAllWidgets();
+    const keys = ['widgetPlatform', ...widgets.map(w => w.storageKey)];
+    let stored = {};
+    try { stored = await extensionStorage.get(keys); } catch { /* storage unavailable */ }
+    const bundle = {
+      version: 2,
+      config: editedConfig,
+      widgetPlatform: widgetPlatform || null,
+      widgetData: Object.fromEntries(widgets.map(w => [w.storageKey, stored[w.storageKey] ?? null])),
+    };
+    const dataStr = JSON.stringify(bundle, null, 2);
     const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
     const link = document.createElement('a');
     link.setAttribute('href', dataUri);
@@ -74,11 +87,20 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
     reader.onload = (e) => {
       try {
         const imported = JSON.parse(e.target.result);
-        if (!validateConfig(imported)) {
+        // Accept both the full bundle and a legacy plain config
+        const cfg = imported.config ?? imported;
+        if (!validateConfig(cfg)) {
           alert('Invalid config file: missing required fields (tabs, tab.id, tab.name, tab.categories)');
           return;
         }
-        setEditedConfig(imported);
+        setEditedConfig(cfg);
+        if (imported.config) {
+          if (imported.widgetPlatform) onSaveWidgetPlatform?.(imported.widgetPlatform);
+          const data = Object.fromEntries(
+            Object.entries(imported.widgetData || {}).filter(([, v]) => v != null)
+          );
+          if (Object.keys(data).length > 0) extensionStorage.set(data);
+        }
         showStatus(t('settings.buttons.imported'));
       } catch {
         alert('Error parsing JSON file');
@@ -293,6 +315,30 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
                     <input type="file" accept="image/*" style={{ display: 'none' }} onChange={e => handleImageUpload(e, url => set('globalBackground', url))} />
                   </label>
                 </div>
+              </div>
+
+              <h3 className="config-section__title">{t('settings.general.theme')}</h3>
+              <div className="config-field">
+                <label>{t('settings.general.themePreset')}</label>
+                <CustomSelect
+                  value={editedConfig.theme?.preset || 'default'}
+                  onChange={v => {
+                    set('theme.preset', v);
+                    applyTheme(v, editedConfig.theme?.font);
+                  }}
+                  options={Object.entries(THEME_PRESETS).map(([id, p]) => ({ value: id, label: p.name }))}
+                />
+              </div>
+              <div className="config-field">
+                <label>{t('settings.general.themeFont')}</label>
+                <CustomSelect
+                  value={editedConfig.theme?.font || 'Roboto'}
+                  onChange={v => {
+                    set('theme.font', v);
+                    applyTheme(editedConfig.theme?.preset, v);
+                  }}
+                  options={FONT_OPTIONS.map(f => ({ value: f, label: f }))}
+                />
               </div>
 
               <h3 className="config-section__title">{t('settings.general.clock')}</h3>

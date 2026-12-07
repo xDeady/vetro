@@ -79,15 +79,15 @@ function loadFromStorage() {
 }
 
 const useConfig = () => {
+  const [initialSaved] = useState(() => loadFromStorage());
   const [config, setConfig] = useState(() => {
-    const saved = loadFromStorage();
-    if (saved) {
+    if (initialSaved) {
       return {
         ...defaultConfig,
-        ...saved,
-        tabs: saved.tabs || defaultConfig.tabs,
+        ...initialSaved,
+        tabs: initialSaved.tabs || defaultConfig.tabs,
         // Deep-merge nested objects so new default keys survive old saves
-        interface: { ...defaultConfig.interface, ...(saved.interface || {}) },
+        interface: { ...defaultConfig.interface, ...(initialSaved.interface || {}) },
       };
     }
     return defaultConfig;
@@ -149,7 +149,7 @@ const useConfig = () => {
     }
   };
 
-  return { config, activeTab, changeTab, updateConfig, resetToDefault, isLoading };
+  return { config, activeTab, changeTab, updateConfig, resetToDefault, isLoading, isFirstRun: !initialSaved };
 };
 
 export default useConfig;
