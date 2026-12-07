@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Glassmorphic Startpage",
+  "version": "2.0.0",
+  "description": "A beautiful glassmorphism new tab page with widgets.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "glassmorphic@startpage",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "topSites"
+  ],
+  "optional_permissions": [
+    "bookmarks",
+    "history",
+    "notifications"
+  ],
+  "icons": {
+    "48": "favicon.svg",
+    "128": "favicon.svg"
+  }
+}
