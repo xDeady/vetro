@@ -12,9 +12,12 @@ const dayOfYear = () => {
 };
 
 export default function QuoteWidget() {
-  const { t } = useLocale();
+  const { t, language } = useLocale();
   const [state, update] = useWidgetStorage('widget_quote', { category: 'all' });
   const [offset, setOffset] = useState(0);
+
+  // Quotes carry per-language strings; fall back to English
+  const pick = (v) => (v && typeof v === 'object' ? (v[language] ?? v.en) : v);
 
   const category = state.category || 'all';
   const pool = category === 'all' ? quotes : quotes.filter(q => q.category === category);
@@ -46,8 +49,8 @@ export default function QuoteWidget() {
 
       {quote && (
         <blockquote className="quote__block">
-          <p className="quote__text">“{quote.text}”</p>
-          <footer className="quote__author">— {quote.author}</footer>
+          <p className="quote__text">“{pick(quote.text)}”</p>
+          <footer className="quote__author">— {pick(quote.author)}</footer>
         </blockquote>
       )}
     </div>

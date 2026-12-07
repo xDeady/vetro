@@ -117,6 +117,11 @@ function AppInner({ configState }) {
 
     const handleWheel = (e) => {
       if (isConfigOpen || isEditMode) return;
+      // Scrollable panels handle their own wheel — don't flip tabs under them
+      if (e.target instanceof Element &&
+          e.target.closest('.sidebar-mode__panel, .onboarding-overlay, .wg-scroll, .notes-widget__textarea')) {
+        return;
+      }
       e.preventDefault();
       if (wheelLockRef.current) return; // ignore rapid scroll events mid-animation
 

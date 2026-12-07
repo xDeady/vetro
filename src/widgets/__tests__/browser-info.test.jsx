@@ -103,17 +103,33 @@ describe('CryptoWidget', () => {
 });
 
 describe('QuoteWidget', () => {
+  const authorName = (q) => (typeof q.author === 'string' ? q.author : q.author.en);
+
   it('renders a quote from the pool', async () => {
     renderWithLocale(<QuoteWidget />);
     await act(async () => {});
-    const found = quotes.some(q => screen.queryByText(new RegExp(q.author, 'i')));
+    const found = quotes.some(q => screen.queryByText(new RegExp(authorName(q), 'i')));
     expect(found).toBe(true);
+  });
+
+  it('renders quotes in the configured language', async () => {
+    render(
+      <LocaleProvider config={{ locale: { language: 'ru' } }}>
+        <QuoteWidget />
+      </LocaleProvider>
+    );
+    await act(async () => {});
+    expect(screen.getByRole('blockquote').textContent).toMatch(/[А-Яа-яЁё]/);
   });
 
   it('has a non-trivial offline pool with all categories', () => {
     expect(quotes.length).toBeGreaterThanOrEqual(40);
     for (const cat of ['motivation', 'philosophy', 'tech']) {
       expect(quotes.filter(q => q.category === cat).length).toBeGreaterThanOrEqual(10);
+    }
+    for (const q of quotes) {
+      expect(q.text.en).toBeTruthy();
+      expect(q.text.ru).toBeTruthy();
     }
   });
 

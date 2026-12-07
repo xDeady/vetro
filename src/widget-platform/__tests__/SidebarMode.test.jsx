@@ -37,4 +37,11 @@ describe('SidebarMode', () => {
     fireEvent.click(btn);
     expect(screen.queryByTestId('quote-widget')).not.toBeInTheDocument();
   });
+
+  it('close button inside the panel closes sidebar', () => {
+    render(<SidebarMode widgets={mockWidgets} config={{}} activeTab={{}} onTabChange={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /^widgets$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /close widgets/i }));
+    expect(screen.queryByTestId('quote-widget')).not.toBeInTheDocument();
+  });
 });
