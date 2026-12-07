@@ -38,7 +38,7 @@ const handleImageUpload = (event, callback) => {
   event.target.value = '';
 };
 
-const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform, onSaveWidgetPlatform }) => {
+const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform, onSaveWidgetPlatform, isPeeking }) => {
   const { t } = useLocale();
   const [activeSection, setActiveSection] = useState('general');
   const [editedConfig, setEditedConfig] = useState(() => structuredClone(config));
@@ -465,7 +465,10 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
                 </button>
               </div>
 
-              {editedConfig.tabs?.map((tab, tabIdx) => (
+              {/* Hidden tabs stay out of the list — Alt+H (peek) reveals them */}
+              {editedConfig.tabs?.map((tab, tabIdx) => ({ tab, tabIdx }))
+                .filter(({ tab }) => isPeeking || !tab.hidden)
+                .map(({ tab, tabIdx }) => (
                 <div key={tab.id || tabIdx} className="config-tab-editor">
                   <div className="config-tab-editor__header">
                     <span className="config-tab-color-dot" style={{ backgroundColor: tab.flavour }} />

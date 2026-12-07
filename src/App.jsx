@@ -174,6 +174,14 @@ function AppInner({ configState }) {
     if (tabsForNav.length === 0 || !changeTab) return;
 
     const handleKeyDown = (e) => {
+      // Alt+H (peek hidden tabs) works even with the settings modal open —
+      // it's the only way to reveal hidden tabs there
+      if (e.altKey && e.code === 'KeyH') {
+        e.preventDefault();
+        setIsPeeking(p => !p);
+        return;
+      }
+
       if (isConfigOpen || isEditMode) return;
 
       const digitMatch = e.code.match(/^Digit([1-9])$/);
@@ -199,11 +207,6 @@ function AppInner({ configState }) {
       if (e.ctrlKey && e.key === ',') {
         e.preventDefault();
         setIsConfigOpen(true);
-      }
-
-      if (e.altKey && e.code === 'KeyH') {
-        e.preventDefault();
-        setIsPeeking(p => !p);
       }
     };
 
@@ -344,6 +347,7 @@ function AppInner({ configState }) {
         onReset={resetToDefault}
         widgetPlatform={widgetPlatform}
         onSaveWidgetPlatform={updateWidgetPlatform}
+        isPeeking={isPeeking}
       />
 
       {sidebarElement}
