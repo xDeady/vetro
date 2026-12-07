@@ -68,6 +68,14 @@ describe('WidgetRuntime.useRuntime', () => {
     expect(screen.getByTestId('quote-widget')).toBeInTheDocument();
   });
 
+  it('dashboard mode renders content even with no widgets enabled (empty state)', () => {
+    const { result } = renderHook(() =>
+      WidgetRuntime.useRuntime({ mode: 'dashboard', enabled: [], layout: {} }, {}, null, () => {})
+    );
+    render(<div>{result.current.dashboardContent}</div>);
+    expect(screen.getByText(/no widgets/i)).toBeInTheDocument();
+  });
+
   it('returns null extraContent when no widgets enabled', () => {
     const { result } = renderHook(() =>
       WidgetRuntime.useRuntime({ mode: 'intabs', enabled: [], layout: {} }, {}, null, () => {})

@@ -14,6 +14,7 @@
 .wg-scroll {
   overflow-y: auto;
   max-height: 320px;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--gl-border-med) transparent;
 }

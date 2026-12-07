@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as Icons from 'lucide-react';
 import SearchBar from './components/layout/SearchBar';
 import TabCarousel from './components/content/TabCarousel';
@@ -17,6 +17,16 @@ import LayoutItem from './components/layout/LayoutItem';
 import { DEFAULT_ITEM } from './components/layout/layoutConstants';
 import './styles/global.css';
 import './App.css';
+
+// Virtual tab that hosts the widget dashboard (dashboard placement mode)
+const DASHBOARD_TAB = {
+  id: '__dashboard',
+  name: 'dashboard',
+  flavour: '#7daea3',
+  background_url: '',
+  categories: [],
+  isDashboard: true,
+};
 
 function AppInner({ configState }) {
   const { config, activeTab, changeTab, updateConfig, resetToDefault, isLoading, isFirstRun } = configState;
@@ -43,6 +53,16 @@ function AppInner({ configState }) {
 
   const { sidebarElement, extraContent, dashboardContent, widgetContent } =
     WidgetRuntime.useRuntime(widgetPlatform, config, activeTab, changeTab);
+
+  // Dashboard mode adds a virtual tab at the end instead of replacing the carousel
+  const configTabs = config?.tabs;
+  const widgetMode = widgetPlatform.mode;
+  const tabsForNav = useMemo(() => {
+    if (!configTabs) return [];
+    return widgetMode === 'dashboard'
+      ? [...configTabs, DASHBOARD_TAB]
+      : configTabs;
+  }, [configTabs, widgetMode]);
 
   // Active layout: local edit state while in edit mode, persisted config otherwise
   const activeLayout = isEditMode ? (editLayout || {}) : (config.layout || {});
@@ -113,7 +133,7 @@ function AppInner({ configState }) {
 
   // Wheel — cycles only visible tabs
   useEffect(() => {
-    if (!config || !config.tabs || !activeTab) return;
+    if (tabsForNav.length === 0 || !activeTab) return;
 
     const handleWheel = (e) => {
       if (isConfigOpen || isEditMode) return;
@@ -136,7 +156,7 @@ function AppInner({ configState }) {
       e.preventDefault();
       if (wheelLockRef.current) return; // ignore rapid scroll events mid-animation
 
-      const visibleTabs = config.tabs.filter(tab => !tab.hidden);
+      const visibleTabs = tabsForNav.filter(tab => !tab.hidden);
       if (visibleTabs.length === 0) return;
 
       const currentIndex = visibleTabs.findIndex(tab => tab.id === activeTab?.id);
@@ -155,11 +175,11 @@ function AppInner({ configState }) {
 
     window.addEventListener('wheel', handleWheel, { passive: false });
     return () => window.removeEventListener('wheel', handleWheel);
-  }, [activeTab, config, navigateTo, isConfigOpen, isEditMode]);
+  }, [activeTab, tabsForNav, navigateTo, isConfigOpen, isEditMode]);
 
   // Keys: 1-N → visible tabs, Alt+1-N → all tabs by full index
   useEffect(() => {
-    if (!config || !config.tabs || !changeTab) return;
+    if (tabsForNav.length === 0 || !changeTab) return;
 
     const handleKeyDown = (e) => {
       if (isConfigOpen || isEditMode) return;
@@ -168,13 +188,13 @@ function AppInner({ configState }) {
       if (digitMatch) {
         const key = parseInt(digitMatch[1]);
         if (e.altKey) {
-          if (key <= config.tabs.length) {
-            const target = config.tabs[key - 1];
-            const currIdx = config.tabs.findIndex(t => t.id === activeTab?.id);
+          if (key <= tabsForNav.length) {
+            const target = tabsForNav[key - 1];
+            const currIdx = tabsForNav.findIndex(t => t.id === activeTab?.id);
             navigateTo(target, key - 1 >= currIdx ? 'next' : 'prev');
           }
         } else {
-          const visibleTabs = config.tabs.filter(tab => !tab.hidden);
+          const visibleTabs = tabsForNav.filter(tab => !tab.hidden);
           if (key <= visibleTabs.length) {
             const target = visibleTabs[key - 1];
             const currIdx = visibleTabs.findIndex(t => t.id === activeTab?.id);
@@ -197,7 +217,7 @@ function AppInner({ configState }) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [config, activeTab, navigateTo, changeTab, isConfigOpen, isEditMode]);
+  }, [tabsForNav, activeTab, navigateTo, changeTab, isConfigOpen, isEditMode]);
 
   if (isLoading) {
     return (
@@ -268,22 +288,21 @@ function AppInner({ configState }) {
             wrapperRef={wrapperRef}
           >
             <div className="app__tab-container">
-              {dashboardContent || (
-                <TabCarousel
-                  tabs={config.tabs}
-                  activeTab={activeTab}
-                  onTabChange={(tab) => {
-                    const visibleTabs = config.tabs.filter(t => !t.hidden);
-                    const currIdx = visibleTabs.findIndex(t => t.id === activeTab?.id);
-                    const nextIdx = visibleTabs.findIndex(t => t.id === tab.id);
-                    navigateTo(tab, nextIdx >= currIdx ? 'next' : 'prev');
-                  }}
-                  animation={config.interface?.tabAnimation || 'slide'}
-                  direction={tabDir}
-                  extraContent={extraContent}
-                  widgetContent={widgetContent}
-                />
-              )}
+              <TabCarousel
+                tabs={tabsForNav}
+                activeTab={activeTab}
+                onTabChange={(tab) => {
+                  const visibleTabs = tabsForNav.filter(t => !t.hidden);
+                  const currIdx = visibleTabs.findIndex(t => t.id === activeTab?.id);
+                  const nextIdx = visibleTabs.findIndex(t => t.id === tab.id);
+                  navigateTo(tab, nextIdx >= currIdx ? 'next' : 'prev');
+                }}
+                animation={config.interface?.tabAnimation || 'slide'}
+                direction={tabDir}
+                extraContent={extraContent}
+                widgetContent={widgetContent}
+                dashboardContent={dashboardContent}
+              />
             </div>
           </LayoutItem>
 
@@ -296,7 +315,7 @@ function AppInner({ configState }) {
             wrapperRef={wrapperRef}
           >
             <StatusBar
-              tabs={config.tabs}
+              tabs={tabsForNav}
               activeTab={activeTab}
               onTabChange={changeTab}
               config={config}

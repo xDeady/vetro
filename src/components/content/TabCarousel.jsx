@@ -13,7 +13,7 @@ const DURATIONS = {
   slideUp: 480,
 };
 
-const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', direction = 'next', extraContent, widgetContent }) => {
+const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', direction = 'next', extraContent, widgetContent, dashboardContent }) => {
   const [anim, setAnim] = useState({ current: activeTab, outgoing: null, dir: 'next', seq: 0 });
   const timerRef   = useRef(null);
   const animRef    = useRef(anim);
@@ -82,6 +82,9 @@ const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', directi
 
   const dur      = DURATIONS[animation] ?? 420;
   const animating = anim.outgoing !== null;
+  // anim.current can lag behind activeTab when the same tab's config was edited
+  // (e.g. a widgetId assigned in settings) — always render the freshest object.
+  const displayedTab = activeTab && anim.current?.id === activeTab.id ? activeTab : anim.current;
   const isSwipe  = animation === 'swipe';
   // For NEXT: exit slide renders LAST (on top) — old tab slides away on top, new tab revealed beneath.
   // For PREV: enter slide renders LAST (on top) — new tab sweeps in on top of old tab.
@@ -94,17 +97,17 @@ const TabCarousel = ({ tabs, activeTab, onTabChange, animation = 'fade', directi
       key={`slide-${anim.seq - 1}`}
       className={`tab-carousel__slide${!isSwipe ? ` exit-${anim.dir}` : ''}`}
     >
-      <TabCard tab={anim.outgoing} isActive={isSwipe} extraContent={extraContent} widgetContent={widgetContent} />
+      <TabCard tab={anim.outgoing} isActive={isSwipe} extraContent={extraContent} widgetContent={widgetContent} dashboardContent={dashboardContent} />
     </div>
   ) : null;
 
-  const enterSlide = anim.current ? (
+  const enterSlide = displayedTab ? (
     <div
       ref={isSwipe ? enterRef : null}
       key={`slide-${anim.seq}`}
       className={`tab-carousel__slide${animating && !isSwipe ? ` enter-${anim.dir}` : ''}`}
     >
-      <TabCard tab={anim.current} isActive={true} extraContent={extraContent} widgetContent={widgetContent} />
+      <TabCard tab={displayedTab} isActive={true} extraContent={extraContent} widgetContent={widgetContent} dashboardContent={dashboardContent} />
     </div>
   ) : null;
 

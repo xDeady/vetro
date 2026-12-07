@@ -72,10 +72,14 @@
     border-radius: var(--border-radius-lg);
     padding: 24px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gl-border-med) transparent;
     box-shadow:
         8px 8px 16px var(--neu-shadow-dark),
         -8px -8px 16px var(--neu-shadow-light);
     height: 100%; /* На всю высоту родителя */
+    min-height: 0; /* allow the flex item to shrink so overflow-y can engage */
 }
 
 .tab-card__category {

@@ -23,6 +23,21 @@ function useRuntime(widgetPlatform, config, activeTab, onTabChange) {
     return result;
   }
 
+  // Dashboard always renders (its tab exists) — DashboardMode shows an empty
+  // state when nothing is enabled yet.
+  if (mode === 'dashboard') {
+    result.dashboardContent = (
+      <DashboardMode
+        widgets={widgets}
+        layout={layout}
+        config={config}
+        activeTab={activeTab}
+        onTabChange={onTabChange}
+      />
+    );
+    return result;
+  }
+
   if (widgets.length === 0) return result;
 
   switch (mode) {
@@ -39,18 +54,6 @@ function useRuntime(widgetPlatform, config, activeTab, onTabChange) {
 
     case 'intabs':
       result.extraContent = getInTabsContent(widgets);
-      break;
-
-    case 'dashboard':
-      result.dashboardContent = (
-        <DashboardMode
-          widgets={widgets}
-          layout={layout}
-          config={config}
-          activeTab={activeTab}
-          onTabChange={onTabChange}
-        />
-      );
       break;
 
     default:

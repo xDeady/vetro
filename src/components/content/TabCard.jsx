@@ -3,7 +3,7 @@ import * as Icons from 'lucide-react';
 import { useLocale } from '../../i18n/LocaleContext';
 import './TabCard.css';
 
-const TabCard = ({ tab, isActive, extraContent, widgetContent }) => {
+const TabCard = ({ tab, isActive, extraContent, widgetContent, dashboardContent }) => {
   const cardRef = useRef(null);
 
   useEffect(() => {
@@ -44,7 +44,9 @@ const TabCard = ({ tab, isActive, extraContent, widgetContent }) => {
 
       {/* Правая часть с категориями и ссылками */}
       <div className="tab-card__content">
-        {tab.widgetId && widgetContent && isActive
+        {tab.isDashboard && dashboardContent
+          ? dashboardContent
+          : tab.widgetId && widgetContent && isActive
           ? widgetContent
           : categories.length > 0
           ? categories.map((category, catIndex) => (
