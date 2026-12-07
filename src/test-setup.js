@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { vi } from 'vitest';
+import { vi, afterEach } from 'vitest';
 
 // Mock browser.storage.sync (Chrome/Firefox extension API)
 const makeStorageMock = () => {
@@ -26,3 +26,11 @@ global.chrome = {
     local: makeStorageMock(),
   },
 };
+
+// Firefox WebExtensions API alias
+global.browser = global.chrome;
+
+// Clear all mock call histories between tests so counts don't bleed across tests
+afterEach(() => {
+  vi.clearAllMocks();
+});
