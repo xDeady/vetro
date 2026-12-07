@@ -1,0 +1,29 @@
+.rss__feeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rss__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gl-bg-sec);
+  border: 1px solid var(--gl-border);
+  border-radius: 999px;
+  padding: 2px 6px 2px 10px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.rss__chip-error {
+  color: var(--flavour-3);
+  font-weight: 700;
+}
+
+.rss__spin {
+  animation: rss-spin 1s linear infinite;
+}
+@keyframes rss-spin {
+  to { transform: rotate(360deg); }
+}

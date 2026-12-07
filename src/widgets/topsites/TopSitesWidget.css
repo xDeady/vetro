@@ -1,0 +1,34 @@
+.topsites__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px;
+}
+
+.topsites__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: var(--gl-bg-sec);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--border-radius-sm);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.topsites__tile:hover { border-color: var(--gl-border-med); background: var(--gl-bg); }
+
+.topsites__letter {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.topsites__label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

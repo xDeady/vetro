@@ -57,6 +57,46 @@ const ru = {
       addEvent: 'Добавить событие',
       empty: 'В этот день событий нет',
     },
+    common: {
+      extensionOnly: 'Доступно только в браузерном расширении',
+      grantAccess: 'Выдать доступ',
+    },
+    bookmarks: {
+      search: 'Поиск по закладкам…',
+      empty: 'Закладки не найдены',
+      noAccess: 'Нужен доступ к закладкам',
+    },
+    topsites: {
+      empty: 'Пока нет часто посещаемых сайтов',
+    },
+    history: {
+      search: 'Поиск по истории…',
+      empty: 'Ничего не найдено',
+      noAccess: 'Нужен доступ к истории',
+    },
+    rss: {
+      addPlaceholder: 'URL ленты (https://…/rss.xml)',
+      add: 'Добавить ленту',
+      refresh: 'Обновить ленты',
+      empty: 'Добавьте первую RSS-ленту',
+      noItems: 'Записей пока нет',
+    },
+    crypto: {
+      addPlaceholder: 'ID монеты (bitcoin, ethereum…)',
+      add: 'Добавить монету',
+      refresh: 'Обновить цены',
+      empty: 'Монеты не отслеживаются',
+      error: 'Не удалось загрузить цены',
+    },
+    quote: {
+      next: 'Следующая цитата',
+      categories: {
+        all: 'Все цитаты',
+        motivation: 'Мотивация',
+        philosophy: 'Философия',
+        tech: 'Технологии',
+      },
+    },
   },
   iconPicker: {
     search: 'Поиск иконок...',

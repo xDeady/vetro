@@ -57,6 +57,46 @@ const en = {
       addEvent: 'Add event',
       empty: 'No events this day',
     },
+    common: {
+      extensionOnly: 'Available only in the browser extension',
+      grantAccess: 'Grant access',
+    },
+    bookmarks: {
+      search: 'Search bookmarks…',
+      empty: 'No bookmarks found',
+      noAccess: 'Bookmark access is required',
+    },
+    topsites: {
+      empty: 'No frequently visited sites yet',
+    },
+    history: {
+      search: 'Search history…',
+      empty: 'Nothing found',
+      noAccess: 'History access is required',
+    },
+    rss: {
+      addPlaceholder: 'Feed URL (https://…/rss.xml)',
+      add: 'Add feed',
+      refresh: 'Refresh feeds',
+      empty: 'Add your first RSS feed',
+      noItems: 'No items yet',
+    },
+    crypto: {
+      addPlaceholder: 'Coin id (bitcoin, ethereum…)',
+      add: 'Add coin',
+      refresh: 'Refresh prices',
+      empty: 'No coins tracked',
+      error: 'Failed to load prices',
+    },
+    quote: {
+      next: 'Next quote',
+      categories: {
+        all: 'All quotes',
+        motivation: 'Motivation',
+        philosophy: 'Philosophy',
+        tech: 'Tech',
+      },
+    },
   },
   iconPicker: {
     search: 'Search icons...',

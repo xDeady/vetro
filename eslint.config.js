@@ -27,7 +27,7 @@ export default defineConfig([
       },
     },
     rules: {
-      'react-refresh/only-export-components': ['warn', { allowExportNames: ['useLocale', 'getInTabsContent'] }],
+      'react-refresh/only-export-components': ['warn', { allowExportNames: ['useLocale', 'getInTabsContent', 'parseFeed'] }],
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
