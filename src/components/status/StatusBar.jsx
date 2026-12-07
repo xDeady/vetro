@@ -5,7 +5,7 @@ import Clock from './Clock';
 import { useLocale } from '../../i18n/LocaleContext';
 import './StatusBar.css';
 
-const StatusBar = ({ tabs, activeTab, onTabChange, config, weather, isPeeking, onStopPeeking }) => {
+const StatusBar = ({ tabs, activeTab, onTabChange, config, weather, isPeeking }) => {
   const { t } = useLocale();
   const FastLinkIcon = Icons[config.fastlink?.icon] || Icons.Link;
   const visibleTabs = tabs.filter(tab => !tab.hidden);
@@ -13,9 +13,10 @@ const StatusBar = ({ tabs, activeTab, onTabChange, config, weather, isPeeking, o
 
   const displayTabs = isPeeking ? tabs : visibleTabs;
 
+  // Peek stays on until Alt+H — clicking a revealed tab must not hide it again,
+  // otherwise there's no way to manage it in settings afterwards
   const handleTabClick = (tab) => {
     onTabChange(tab);
-    if (tab.hidden) onStopPeeking?.();
   };
 
   return (

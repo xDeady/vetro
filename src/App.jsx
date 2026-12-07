@@ -316,7 +316,6 @@ function AppInner({ configState }) {
               config={config}
               weather={weather}
               isPeeking={isPeeking}
-              onStopPeeking={() => setIsPeeking(false)}
             />
           </LayoutItem>
         </div>
