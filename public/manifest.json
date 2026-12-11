@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Vetro — Glass New Tab",
-  "version": "2.0.0",
-  "description": "A beautiful glassmorphism new tab page with widgets: todo, notes, pomodoro, RSS, bookmarks and more.",
+  "name": "Vetro",
+  "version": "2.1.0",
+  "description": "Glassmorphism new tab dashboard with widgets: todo, notes, pomodoro, RSS, bookmarks, history, top sites, crypto and quotes.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },

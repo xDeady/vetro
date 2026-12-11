@@ -2,6 +2,10 @@
 
 Стартовая страница / новая вкладка для браузера в стиле glassmorphism, расширяемая платформой виджетов. Работает как обычное веб-приложение и как браузерное расширение (Chrome + Firefox, Manifest V3). Вдохновлена стартовыми страницами Tartarus и Dawn.
 
+- **Firefox Add-ons:** https://addons.mozilla.org/firefox/addon/vetro-glass-new-tab/
+- **Telegram:** https://t.me/+kOzXq43-AXw4Mzdi
+- **Boosty:** https://boosty.to/xdeady
+
 ## Возможности
 
 - **Вкладки-страницы** с категориями ссылок, 8 типов анимаций переключения (swipe, vortex, fade, zoom, cube, depth, flip, slideUp), навигация колесом мыши и клавишами 1–9 / Alt+1–9

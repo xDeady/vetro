@@ -65,12 +65,13 @@ function AppInner({ configState }) {
   // Dashboard mode adds a virtual tab at the end instead of replacing the carousel
   const configTabs = config?.tabs;
   const widgetMode = widgetPlatform.mode;
+  const globalBackground = config?.globalBackground;
   const tabsForNav = useMemo(() => {
     if (!configTabs) return [];
     return widgetMode === 'dashboard'
-      ? [...configTabs, DASHBOARD_TAB]
+      ? [...configTabs, { ...DASHBOARD_TAB, background_url: globalBackground || '' }]
       : configTabs;
-  }, [configTabs, widgetMode]);
+  }, [configTabs, widgetMode, globalBackground]);
 
   // Active layout: local edit state while in edit mode, persisted config otherwise
   const activeLayout = isEditMode ? (editLayout || {}) : (config.layout || {});
@@ -122,7 +123,7 @@ function AppInner({ configState }) {
     updateConfig({
       ...config,
       locale: { ...config.locale, language },
-      theme: { preset: themePreset },
+      theme: { ...config.theme, preset: themePreset },
     });
     updateWidgetPlatform({ mode, enabled });
     setShowOnboarding(false);
@@ -246,7 +247,7 @@ function AppInner({ configState }) {
     <div className="app">
       <div
         className="app__background"
-        style={{ backgroundImage: `url(${config.globalBackground || 'https://i.gifer.com/xK.gif'})` }}
+        style={{ backgroundImage: `url(${config.globalBackground || 'backgrounds/global.gif'})` }}
       />
       <div className="app__overlay" />
 
@@ -372,7 +373,13 @@ function AppInner({ configState }) {
 
       {sidebarElement}
 
-      {showOnboarding && <OnboardingWizard onComplete={completeOnboarding} />}
+      {showOnboarding && (
+        <OnboardingWizard
+          initialLanguage={config.locale?.language}
+          initialTheme={config.theme?.preset}
+          onComplete={completeOnboarding}
+        />
+      )}
     </div>
   );
 }

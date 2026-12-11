@@ -10,6 +10,7 @@ import { applyGlassVars } from '../utils/glassVars';
 import { applyTheme, THEME_PRESETS, FONT_OPTIONS } from './themes/presets';
 import { extensionStorage } from '../utils/extensionStorage';
 import { getAllWidgets } from '../widget-platform/WidgetRegistry';
+import manifest from '../../public/manifest.json';
 import './ConfigModal.css';
 
 const validateConfig = (cfg) => {
@@ -640,20 +641,20 @@ const ConfigModal = ({ isOpen, onClose, config, onSave, onReset, widgetPlatform,
               <div className="about-header">
                 <Icons.Sparkles size={48} className="about-icon" />
                 <h2>Vetro</h2>
-                <p className="about-version">{t('settings.about.version', { v: '2.0.0' })}</p>
+                <p className="about-version">{t('settings.about.version', { v: manifest.version })}</p>
               </div>
               <div className="about-content">
                 <h3>{t('settings.about.aboutTitle')}</h3>
                 <p>{t('settings.about.desc')}</p>
                 <h3>{t('settings.about.support')}</h3>
                 <div className="about-links">
-                  <a href="https://github.com/ваш-профиль" target="_blank" rel="noopener noreferrer" className="about-link">
+                  <a href="https://github.com/xDeady/vetro" target="_blank" rel="noopener noreferrer" className="about-link">
                     <Icons.Github size={20} /> GitHub
                   </a>
-                  <a href="https://boosty.to/ваш-профиль" target="_blank" rel="noopener noreferrer" className="about-link">
+                  <a href="https://boosty.to/xdeady" target="_blank" rel="noopener noreferrer" className="about-link">
                     <Icons.Coffee size={20} /> Boosty
                   </a>
-                  <a href="https://t.me/ваш-канал" target="_blank" rel="noopener noreferrer" className="about-link">
+                  <a href="https://t.me/+kOzXq43-AXw4Mzdi" target="_blank" rel="noopener noreferrer" className="about-link">
                     <Icons.Send size={20} /> Telegram
                   </a>
                 </div>

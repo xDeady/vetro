@@ -7,15 +7,20 @@ import GlassContainer from '../../components/layout/GlassContainer';
 import ThemePicker from './ThemePicker';
 import WidgetPicker from './WidgetPicker';
 import { applyTheme } from '../themes/presets';
+import defaultConfig from '../userconfig';
 import './OnboardingWizard.css';
 
 const STEPS = ['theme', 'widgets', 'done'];
 
-export default function OnboardingWizard({ onComplete }) {
+export default function OnboardingWizard({
+  onComplete,
+  initialLanguage = defaultConfig.locale.language,
+  initialTheme = defaultConfig.theme.preset,
+}) {
   const { t } = useLocale();
   const [step, setStep] = useState(0);
-  const [language, setLanguage] = useState('en');
-  const [themePreset, setThemePreset] = useState('default');
+  const [language, setLanguage] = useState(initialLanguage);
+  const [themePreset, setThemePreset] = useState(initialTheme);
   const [enabled, setEnabled] = useState(['todo', 'quote']);
   const [mode, setMode] = useState('intabs');
 

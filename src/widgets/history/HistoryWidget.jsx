@@ -28,7 +28,7 @@ export default function HistoryWidget() {
     if (await requestPermission('history')) search('');
   };
 
-  if (!api?.history) {
+  if (!api) {
     return <div className="wg-empty">{t('widgets.common.extensionOnly')}</div>;
   }
 

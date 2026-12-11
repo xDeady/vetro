@@ -15,7 +15,7 @@
   background: var(--gl-bg-sec);
   backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate));
   -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-saturate));
-  border-top: 1px solid var(--gl-border);
+  border-top: 1px solid var(--gl-border-med);
   border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
 }
 
@@ -51,7 +51,7 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 500;
-  max-width: 80px;
+  max-width: 110px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { LocaleProvider } from '../../i18n/LocaleContext';
 import BookmarksWidget from '../bookmarks/BookmarksWidget';
@@ -37,6 +37,69 @@ describe('browser-API widgets outside extension', () => {
     renderWithLocale(<HistoryWidget />);
     await act(async () => {});
     expect(screen.getByText(/browser extension/i)).toBeInTheDocument();
+  });
+});
+
+describe('optional-permission widgets inside extension', () => {
+  const saved = {};
+  beforeEach(() => {
+    for (const k of ['runtime', 'history', 'bookmarks', 'permissions']) {
+      saved[k] = chrome[k];
+    }
+    chrome.runtime = { id: 'test-ext-id' };
+  });
+  afterEach(() => {
+    for (const k of ['runtime', 'history', 'bookmarks', 'permissions']) {
+      if (saved[k] === undefined) delete chrome[k];
+      else chrome[k] = saved[k];
+    }
+  });
+
+  it('HistoryWidget asks for history permission and loads entries after grant', async () => {
+    chrome.history = undefined;
+    chrome.permissions = {
+      request: vi.fn(async () => {
+        chrome.history = {
+          search: vi.fn().mockResolvedValue([
+            { id: '1', url: 'https://example.com/', title: 'Example', lastVisitTime: Date.now() },
+          ]),
+        };
+        return true;
+      }),
+    };
+    renderWithLocale(<HistoryWidget />);
+    await act(async () => {});
+    expect(screen.queryByText(/available only in the browser extension/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/history access is required/i)).toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /grant access/i }));
+    });
+    expect(chrome.permissions.request).toHaveBeenCalledWith({ permissions: ['history'] });
+    expect(screen.getByText('Example')).toBeInTheDocument();
+  });
+
+  it('HistoryWidget loads entries when permission is already granted', async () => {
+    chrome.history = {
+      search: vi.fn().mockResolvedValue([
+        { id: '1', url: 'https://mozilla.org/', title: 'Mozilla', lastVisitTime: Date.now() },
+      ]),
+    };
+    renderWithLocale(<HistoryWidget />);
+    expect(await screen.findByText('Mozilla')).toBeInTheDocument();
+    expect(chrome.history.search).toHaveBeenCalledWith({ text: '', startTime: 0, maxResults: 30 });
+  });
+
+  it('BookmarksWidget shows grant button when bookmarks permission is missing', async () => {
+    chrome.bookmarks = undefined;
+    chrome.permissions = { request: vi.fn().mockResolvedValue(false) };
+    renderWithLocale(<BookmarksWidget />);
+    await act(async () => {});
+    expect(screen.queryByText(/available only in the browser extension/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/bookmark access is required/i)).toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /grant access/i }));
+    });
+    expect(chrome.permissions.request).toHaveBeenCalledWith({ permissions: ['bookmarks'] });
   });
 });
 

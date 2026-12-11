@@ -43,7 +43,7 @@ const ENABLED = ['todo', 'pomodoro', 'quote', 'calendar', 'countdown', 'notes'];
 
 const browser = await chromium.launch({
   executablePath: EXEC,
-  args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--lang=en-US'],
 });
 
 async function scenario(name, { widgetPlatform, seeds = WIDGET_DATA, fresh = false, actions, vp, downscale } = {}) {

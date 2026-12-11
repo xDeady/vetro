@@ -39,7 +39,7 @@ export default function BookmarksWidget() {
     if (await requestPermission('bookmarks')) load();
   };
 
-  if (!api?.bookmarks) {
+  if (!api) {
     return <div className="wg-empty">{t('widgets.common.extensionOnly')}</div>;
   }
 

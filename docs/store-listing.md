@@ -20,7 +20,18 @@ npm run package
 
 ## Тексты листинга
 
-**Название:** Vetro — Glass New Tab
+**Название:** Vetro
+
+> На AMO и в Chrome Web Store нет отдельного поля «теги»: поиск индексирует название,
+> краткую сводку и полное описание. Поэтому ключевые слова вписаны естественным текстом
+> и строкой Keywords в конце описания.
+
+**Ссылки для формы AMO:**
+- Сайт поддержки: `https://github.com/xDeady/vetro/issues`
+- Исходный код / Homepage: `https://github.com/xDeady/vetro`
+- Политика конфиденциальности: `https://github.com/xDeady/vetro/blob/master/PRIVACY.md`
+- Telegram: `https://t.me/+kOzXq43-AXw4Mzdi`
+- Boosty: `https://boosty.to/xdeady`
 
 **Краткое описание (EN):**
 A glassmorphism new tab page with widgets: todo, notes, pomodoro, calendar, RSS, bookmarks, history, crypto tickers and quotes. Themes, layouts, 10 languages.
@@ -29,35 +40,40 @@ A glassmorphism new tab page with widgets: todo, notes, pomodoro, calendar, RSS,
 Стартовая страница в стиле glassmorphism с виджетами: задачи, заметки, помодоро, календарь, RSS, закладки, история, крипто-тикеры и цитаты. Темы, макеты, 10 языков.
 
 **Полное описание (EN):**
-> Turn every new tab into a beautiful glassmorphism dashboard.
+> Turn every new tab into a beautiful glassmorphism start page and personal dashboard — all data stays in your browser, no accounts, no tracking.
 >
-> • Tabs with link categories, 8 switch animations, keyboard & wheel navigation
-> • 11 widgets: Todo, Markdown notes, Pomodoro, Countdown, Calendar, Bookmarks, Top Sites, History, RSS, Crypto prices, Quote of the day
+> **Features**
+> • Tabs with link categories, 8 switch animations, keyboard (1–9) and mouse-wheel navigation
+> • 11 widgets: Todo list, Markdown notes, Pomodoro timer, Countdown, Calendar, Bookmarks, Top Sites, Browser History, RSS reader, Crypto prices, Quote of the day
 > • 4 widget placements: inside tabs, sidebar, dashboard tab, widget tabs — plus pinning widgets to the main panel
 > • 5 theme presets (Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula) and font selection
-> • Drag-and-drop layout editor, custom backgrounds (GIF/images)
-> • Search with engine shortcuts (!g, !y, !r, !w), weather, clock
-> • Hidden tabs with a private reveal shortcut, export/import of all data
+> • Drag-and-drop layout editor, bundled animated GIF backgrounds + custom images
+> • Search with engine shortcuts (!g, !y, !r, !w), weather (your own OpenWeatherMap key), clock
+> • Hidden tabs with a private reveal shortcut, full export/import of settings and widget data
 > • 10 interface languages + custom translation upload
 >
-> All data stays in your browser. No accounts, no tracking.
+> Optional permissions (bookmarks, history, notifications, site access for RSS feeds you add) are requested only when you use the corresponding widget.
+>
+> Keywords: new tab, startpage, start page, dashboard, glassmorphism, widgets, todo, notes, pomodoro, rss reader, bookmarks, history, top sites, crypto tracker, quotes, custom background, dark theme, productivity.
 
 **Полное описание (RU):**
-> Превратите каждую новую вкладку в красивый дашборд в стиле glassmorphism.
+> Превратите каждую новую вкладку в красивую стартовую страницу и личный дашборд в стиле glassmorphism. Все данные остаются в вашем браузере — без аккаунтов и слежки.
 >
-> • Вкладки с категориями ссылок, 8 анимаций, навигация клавиатурой и колесом мыши
-> • 11 виджетов: задачи, заметки (Markdown), помодоро, обратный отсчёт, календарь, закладки, топ сайтов, история, RSS, крипто-цены, цитата дня
-> • 4 режима размещения виджетов + закрепление на главной панели
-> • 5 тем (Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula) и выбор шрифта
-> • Редактор макета с перетаскиванием, свои фоны (GIF/изображения)
-> • Поиск с префиксами (!g, !y, !r, !w), погода, часы
-> • Скрытые вкладки с приватной комбинацией, экспорт/импорт всех данных
+> **Возможности**
+> • Вкладки с категориями ссылок, 8 анимаций переключения, навигация клавишами 1–9 и колесом мыши
+> • 11 виджетов: список задач, заметки (Markdown), таймер Pomodoro, обратный отсчёт, календарь, закладки, часто посещаемые сайты, история браузера, RSS-ридер, курсы криптовалют, цитата дня
+> • 4 режима размещения виджетов: внутри вкладок, боковая панель, вкладка-дашборд, вкладка-виджет — плюс закрепление виджетов на главной панели
+> • 5 тем оформления (Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula) и выбор шрифта
+> • Редактор макета с перетаскиванием, встроенные анимированные GIF-фоны и свои изображения
+> • Поиск с префиксами (!g, !y, !r, !w), погода (со своим ключом OpenWeatherMap), часы
+> • Скрытые вкладки с приватной комбинацией, экспорт и импорт всех настроек и данных виджетов
 > • 10 языков интерфейса + загрузка собственного перевода
 >
-> Все данные остаются в вашем браузере. Без аккаунтов и слежки.
+> Необязательные разрешения (закладки, история, уведомления, доступ к сайтам добавленных вами RSS-лент) запрашиваются только при использовании соответствующего виджета.
+>
+> Ключевые слова: новая вкладка, стартовая страница, дашборд, стеклянный интерфейс, glassmorphism, виджеты, задачи, заметки, помодоро, rss, закладки, история, топ сайтов, крипто, цитаты, анимированный фон, тёмная тема.
 
 **Категория:** Продуктивность / Productivity (или Personalization)
-**Ключевые слова:** startpage, new tab, стартовая страница, виджеты, widgets, glassmorphism, dashboard, pomodoro, rss
 
 ## Обоснования разрешений (форма ревью Chrome)
 
@@ -74,7 +90,7 @@ A glassmorphism new tab page with widgets: todo, notes, pomodoro, calendar, RSS,
 ## Chrome Web Store
 
 1. Регистрация разработчика: https://chrome.google.com/webstore/devconsole ($5 однократно).
-2. New item → загрузить `release/vetro-2.0.0.zip`.
+2. New item → загрузить `release/vetro-2.1.0.zip`.
 3. Заполнить Store listing (тексты выше), загрузить иконку 512 и скриншоты.
 4. Privacy practices: указать URL политики (PRIVACY.md), отметить «не собирает данные», дать обоснования разрешений из таблицы.
 5. Publish. Первое ревью обычно 1–7 дней (широкие host-права могут продлить).

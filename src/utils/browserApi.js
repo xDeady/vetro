@@ -1,8 +1,8 @@
 // Access to the WebExtensions API. Returns null outside the extension
 // (plain web dev server, tests) so widgets can render a fallback.
 export const getBrowserApi = () => {
-  if (typeof chrome !== 'undefined' && chrome?.runtime?.id) return chrome;
   if (typeof browser !== 'undefined' && browser?.runtime?.id) return browser;
+  if (typeof chrome !== 'undefined' && chrome?.runtime?.id) return chrome;
   return null;
 };
 

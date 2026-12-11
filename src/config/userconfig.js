@@ -1,5 +1,5 @@
 const config = {
-  globalBackground: 'https://i.gifer.com/xK.gif',
+  globalBackground: 'backgrounds/global.gif',
 
   locale: {
     language: 'en',
@@ -46,7 +46,7 @@ const config = {
 
   // Тема оформления (пресет + шрифт)
   theme: {
-    preset: 'default',
+    preset: 'tokyonight',
     font: 'Roboto',
   },
 
@@ -59,7 +59,7 @@ const config = {
       id: 'social',
       name: 'social',
       flavour: '#7daea3', // Бирюзовый
-      background_url: 'https://i.gifer.com/ZLnU.gif',
+      background_url: 'backgrounds/social.gif',
       categories: [
         {
           name: 'Social Media',
@@ -152,7 +152,7 @@ const config = {
       id: 'design',
       name: 'design',
       flavour: '#e78a4e', // Оранжевый
-      background_url: 'https://i.gifer.com/Paw.gif',
+      background_url: 'backgrounds/design.gif',
       categories: [
         {
           name: 'inspiration',
@@ -212,7 +212,7 @@ const config = {
       id: 'dev',
       name: 'dev',
       flavour: '#ea6962', // Красный
-      background_url: 'https://i.gifer.com/cp.gif',
+      background_url: 'backgrounds/dev.gif',
       categories: [
         {
           name: 'repositories',
@@ -265,7 +265,7 @@ const config = {
       id: 'myself',
       name: 'myself',
       flavour: '#d3869b', // Розовый
-      background_url: 'https://i.gifer.com/XOsX.gif',
+      background_url: 'backgrounds/myself.gif',
       categories: [
         {
           name: 'mails',
