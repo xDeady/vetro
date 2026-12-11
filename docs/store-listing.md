@@ -33,45 +33,117 @@ npm run package
 - Telegram: `https://t.me/+kOzXq43-AXw4Mzdi`
 - Boosty: `https://boosty.to/xdeady`
 
-**Краткое описание (EN):**
-A glassmorphism new tab page with widgets: todo, notes, pomodoro, calendar, RSS, bookmarks, history, crypto tickers and quotes. Themes, layouts, 10 languages.
+**Сводка AMO (EN, 228/250 символов):**
+Glassmorphism new tab dashboard with 11 widgets (todo, notes, pomodoro, calendar, RSS, bookmarks, history, top sites, crypto, quotes), 4 layouts, pinned panel, themes, GIF backgrounds, search, weather & 10 languages. 100% local.
 
-**Краткое описание (RU):**
-Стартовая страница в стиле glassmorphism с виджетами: задачи, заметки, помодоро, календарь, RSS, закладки, история, крипто-тикеры и цитаты. Темы, макеты, 10 языков.
+**Сводка AMO (RU, 234/250 символов):**
+Стартовая страница в стиле glassmorphism: 11 виджетов (задачи, заметки, помодоро, календарь, RSS, закладки, история, топ сайтов, крипто, цитаты), 4 режима, закрепление на панели, темы, GIF-фоны, поиск, погода, 10 языков. Всё локально.
+
+**Краткое описание Chrome Web Store (EN, ≤132 символов):**
+Glassmorphism new tab with 11 widgets: todo, notes, pomodoro, calendar, RSS, bookmarks, history, crypto, quotes. Themes & GIFs.
+
+**Краткое описание Chrome Web Store (RU, ≤132 символов):**
+Новая вкладка с 11 виджетами: задачи, заметки, помодоро, календарь, RSS, закладки, история, крипто, цитаты. Темы и GIF.
 
 **Полное описание (EN):**
-> Turn every new tab into a beautiful glassmorphism start page and personal dashboard — all data stays in your browser, no accounts, no tracking.
+> Turn every new tab into a beautiful glassmorphism start page and personal dashboard. Organize links, track tasks, read RSS feeds and keep your favorite tools one keystroke away — with no accounts, no tracking, and all data stored locally in your browser.
 >
-> **Features**
-> • Tabs with link categories, 8 switch animations, keyboard (1–9) and mouse-wheel navigation
-> • 11 widgets: Todo list, Markdown notes, Pomodoro timer, Countdown, Calendar, Bookmarks, Top Sites, Browser History, RSS reader, Crypto prices, Quote of the day
-> • 4 widget placements: inside tabs, sidebar, dashboard tab, widget tabs — plus pinning widgets to the main panel
-> • 5 theme presets (Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula) and font selection
-> • Drag-and-drop layout editor, bundled animated GIF backgrounds + custom images
-> • Search with engine shortcuts (!g, !y, !r, !w), weather (your own OpenWeatherMap key), clock
-> • Hidden tabs with a private reveal shortcut, full export/import of settings and widget data
-> • 10 interface languages + custom translation upload
+> **Tabs & Navigation**
+> • Custom tabs with link categories, accent colors and individual GIF/image banners
+> • 8 switch animations (swipe, vortex, fade, zoom, 3D cube, depth, flip, vertical slide)
+> • Fast keyboard (1–9, Alt+1–9) and mouse-wheel navigation
+> • Hidden tabs with a private reveal shortcut (Alt+H) and quick access (Alt+1–9)
 >
-> Optional permissions (bookmarks, history, notifications, site access for RSS feeds you add) are requested only when you use the corresponding widget.
+> **11 Built-in Widgets**
+> • Todo List — tasks with low/medium/high priorities and one-click cleanup
+> • Sticky Notes — colored notes with Markdown formatting (bold, italic, code)
+> • Pomodoro — customizable focus/break timer, desktop notifications, daily session counter
+> • Countdown — days remaining until your important events
+> • Calendar — month view with per-day events
+> • Bookmarks — searchable browser bookmarks with folder paths
+> • Top Sites — your most frequently visited sites
+> • History — searchable browser history with timestamps
+> • RSS Feed — multi-feed RSS/Atom reader with a combined timeline and 30-minute cache
+> • Crypto Tickers — live coin prices and 24h change via CoinGecko
+> • Quote of the Day — offline quotes in English and Russian by category (motivation, philosophy, tech)
 >
-> Keywords: new tab, startpage, start page, dashboard, glassmorphism, widgets, todo, notes, pomodoro, rss reader, bookmarks, history, top sites, crypto tracker, quotes, custom background, dark theme, productivity.
+> **Flexible Widget Placement**
+> • Inside tabs: launcher tiles at the bottom of each tab open widgets in an overlay
+> • Sidebar: slide-out panel available on any tab
+> • Dashboard: dedicated tab with a resizable grid of all widgets
+> • Widget tabs: turn any link tab into a full-page widget
+> • Pinned panel: pin any widgets directly under the tab carousel on the main screen
+>
+> **Appearance & Layout**
+> • 5 theme presets: Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula
+> • 6 fonts (Roboto, Nunito, Inter, Open Sans, JetBrains Mono, Fira Code)
+> • Adjustable glass effect — from frosted glass to liquid glass
+> • Drag-and-drop layout editor: move, resize and scale every block
+> • Bundled animated GIF backgrounds plus support for your own images and URLs
+>
+> **Search, Clock & Weather**
+> • Multi-engine search bar with shortcuts (!g, !y, !r, !w) and custom engines
+> • Clock in 24h, 12h or seconds format with a custom accent color
+> • Weather widget using your own OpenWeatherMap API key (°C/°F)
+> • Customizable quick-link button in the status bar
+>
+> **Data & Languages**
+> • 10 interface languages: English, Русский, 中文, Español, العربية, Português, हिन्दी, 日本語, Deutsch, Français — plus custom JSON translation upload
+> • First-run onboarding wizard
+> • Full JSON export/import of settings and widget data, plus one-click reset
+>
+> **Privacy First**
+> Everything stays on your device (localStorage + browser.storage). No accounts, no analytics, no remote code. Optional permissions (bookmarks, history, notifications, site access for RSS feeds you add) are requested only when you use the corresponding feature.
 
 **Полное описание (RU):**
-> Превратите каждую новую вкладку в красивую стартовую страницу и личный дашборд в стиле glassmorphism. Все данные остаются в вашем браузере — без аккаунтов и слежки.
+> Превратите каждую новую вкладку в красивую стартовую страницу и личный дашборд в стиле glassmorphism. Храните ссылки, следите за задачами, читайте RSS и открывайте любимые инструменты одним нажатием — без аккаунтов, без слежки, все данные хранятся локально в вашем браузере.
 >
-> **Возможности**
-> • Вкладки с категориями ссылок, 8 анимаций переключения, навигация клавишами 1–9 и колесом мыши
-> • 11 виджетов: список задач, заметки (Markdown), таймер Pomodoro, обратный отсчёт, календарь, закладки, часто посещаемые сайты, история браузера, RSS-ридер, курсы криптовалют, цитата дня
-> • 4 режима размещения виджетов: внутри вкладок, боковая панель, вкладка-дашборд, вкладка-виджет — плюс закрепление виджетов на главной панели
-> • 5 тем оформления (Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula) и выбор шрифта
-> • Редактор макета с перетаскиванием, встроенные анимированные GIF-фоны и свои изображения
-> • Поиск с префиксами (!g, !y, !r, !w), погода (со своим ключом OpenWeatherMap), часы
-> • Скрытые вкладки с приватной комбинацией, экспорт и импорт всех настроек и данных виджетов
-> • 10 языков интерфейса + загрузка собственного перевода
+> **Вкладки и навигация**
+> • Свои вкладки с категориями ссылок, цветом акцента и индивидуальным GIF/изображением
+> • 8 анимаций переключения (свайп, воронка, затухание, зум, 3D-куб, глубина, переворот, вертикальный слайд)
+> • Быстрое переключение клавишами (1–9, Alt+1–9) и колесом мыши
+> • Скрытые вкладки с приватным показом (Alt+H) и переходом по Alt+1–9
 >
-> Необязательные разрешения (закладки, история, уведомления, доступ к сайтам добавленных вами RSS-лент) запрашиваются только при использовании соответствующего виджета.
+> **11 встроенных виджетов**
+> • Список задач — приоритеты (низкий/средний/высокий) и очистка выполненных
+> • Заметки — цветные стикеры с поддержкой Markdown (жирный, курсив, код)
+> • Помодоро — настраиваемый таймер фокуса и перерыва, уведомления, счётчик сессий за день
+> • Обратный отсчёт — дни до важных событий
+> • Календарь — месяц с событиями на каждый день
+> • Закладки — поиск по закладкам браузера с путями папок
+> • Топ сайтов — часто посещаемые страницы
+> • История — поиск по истории браузера с датой и временем
+> • RSS-лента — несколько RSS/Atom-лент в единой ленте новостей с кэшированием
+> • Крипто-тикеры — актуальные цены монет и изменение за 24 часа (CoinGecko)
+> • Цитата дня — офлайн-цитаты на русском и английском по категориям (мотивация, философия, технологии)
 >
-> Ключевые слова: новая вкладка, стартовая страница, дашборд, стеклянный интерфейс, glassmorphism, виджеты, задачи, заметки, помодоро, rss, закладки, история, топ сайтов, крипто, цитаты, анимированный фон, тёмная тема.
+> **Гибкое размещение виджетов**
+> • Внутри вкладок: плитки внизу вкладки открывают виджет поверх ссылок
+> • Боковая панель: выдвижная панель на любой вкладке
+> • Дашборд: отдельная вкладка с сеткой всех виджетов
+> • Вкладка-виджет: превратите любую вкладку в полноэкранный виджет
+> • Закрепление: выносите любые виджеты прямо на главную панель под вкладки
+>
+> **Оформление и макет**
+> • 5 тем: Gruvbox, Nord, Catppuccin, Tokyo Night, Dracula
+> • 6 шрифтов (Roboto, Nunito, Inter, Open Sans, JetBrains Mono, Fira Code)
+> • Регулируемый эффект стекла — от матового до жидкого
+> • Редактор макета: перетаскивание, изменение ширины и масштаба блоков
+> • Встроенные анимированные GIF-фоны + свои изображения и ссылки
+>
+> **Поиск, часы и погода**
+> • Поиск с префиксами движков (!g, !y, !r, !w) и своими поисковиками
+> • Часы в формате 24ч, 12ч или с секундами, настраиваемый цвет иконки
+> • Погода через ваш собственный ключ OpenWeatherMap (°C/°F)
+> • Настраиваемая кнопка быстрой ссылки в статус-баре
+>
+> **Данные и языки**
+> • 10 языков интерфейса: English, Русский, 中文, Español, العربية, Português, हिन्दी, 日本語, Deutsch, Français — плюс загрузка своего перевода из JSON
+> • Мастер настройки при первом запуске
+> • Полный экспорт и импорт настроек и данных виджетов в JSON, сброс в один клик
+>
+> **Приватность прежде всего**
+> Всё хранится на вашем устройстве (localStorage + browser.storage). Без аккаунтов, аналитики и удалённого кода. Необязательные разрешения (закладки, история, уведомления, доступ к сайтам добавленных вами RSS-лент) запрашиваются только при использовании соответствующей функции.
 
 **Категория:** Продуктивность / Productivity (или Personalization)
 
