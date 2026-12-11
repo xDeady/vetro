@@ -22,9 +22,12 @@ npm run package
 
 **Название:** Vetro
 
-> На AMO и в Chrome Web Store нет отдельного поля «теги»: поиск индексирует название,
-> краткую сводку и полное описание. Поэтому ключевые слова вписаны естественным текстом
-> и строкой Keywords в конце описания.
+> В мастере первой подачи AMO поля тегов нет: метки (до 10 шт. из готового списка AMO)
+> задаются после создания листинга в классическом Developer Hub → **Edit Listing →
+> Additional Details → Tags**. Подходящие метки из существующих в AMO: `search`,
+> `dark mode`, `privacy`, `social media`, `youtube`, `reddit`, `twitch`, `google`,
+> `translate`. Меток `new tab`, `widgets`, `rss` в списке AMO нет — эти запросы
+> закрываются названием, сводкой и описанием ниже. В Chrome Web Store тегов нет.
 
 **Ссылки для формы AMO:**
 - Сайт поддержки: `https://github.com/xDeady/vetro/issues`
